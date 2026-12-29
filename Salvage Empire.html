@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEM SAVE PROJECT</title>
+  <style>
+
+  </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Salvage Territory • by Yona S103</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --bd:#334155; --txt:#f8fafc; --mut:#94a3b8; }
+    * {
+      box-sizing:border-box; margin:0; padding:0;
+      font-family:'Segoe UI',Tahoma,sans-serif;
+      -webkit-tap-highlight-color:transparent;
+      -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    }
+    input { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+    html, body {
+      background:var(--bg); color:var(--txt); display:flex;
+      height:100vh; height:100dvh; width:100vw; overflow:hidden; overscroll-behavior:none;
+      position:fixed; inset:0;
+    }
+    .sidebar {
+      width:305px; height:100%; background:var(--panel); border-right:1px solid var(--bd);
+      display:flex; flex-direction:column; padding:11px 11px 28px 11px; gap:7px; overflow-y:auto;
+      z-index:30; flex-shrink:0; transition:transform .22s ease,width .22s ease,padding .22s ease;
+    }
+    .sidebar.collapsed { width:0; padding:0; border:none; overflow:hidden; }
+    .sidebar-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bd); padding-bottom:7px; gap:6px; }
+    .brand-box { display:flex; flex-direction:column; }
+    .brand-box h1 { font-size:.94rem; color:#38bdf8; line-height:1.15; }
+    .brand-sub { font-size:.66rem; color:#94a3b8; font-weight:600; letter-spacing:.2px; }
+    .header-actions { display:flex; gap:5px; }
+    .lang-btn { background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; border-radius:6px; padding:4px 7px; font-size:.74rem; font-weight:700; cursor:pointer; }
+    .close-sidebar-btn { background:#334155; color:#fff; border:none; border-radius:6px; padding:4px 9px; font-size:.82rem; cursor:pointer; }
+    .coord-jump { display:flex; gap:5px; align-items:center; background:#0f172a; padding:6px; border-radius:8px; border:1px solid var(--bd); }
+    .coord-jump input { width:58px; background:#1e293b; border:1px solid #475569; color:#fff; padding:5px 4px; border-radius:5px; font-size:.8rem; text-align:center; }
+    .coord-jump button { flex:1; background:#0284c7; color:#fff; border:none; padding:6px; border-radius:5px; font-size:.77rem; font-weight:600; cursor:pointer; }
+    .landmark-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:4px; }
+    .landmark-btn { background:#0f172a; border:1px solid #334155; color:#cbd5e1; padding:6px 4px; border-radius:6px; font-size:.72rem; font-weight:600; cursor:pointer; text-align:center; }
+    .landmark-btn.active-toggle { border-color:#a855f7; color:#fff; background:#2e1065; }
+    .landmark-btn.active-rebel { border-color:#ef4444; color:#fff; background:#450a0a; }
+    .landmark-btn.active-shadow { border-color:#06b6d4; color:#fff; background:#083344; }
+    .suaka-drawer { display:none; grid-template-columns:repeat(2,1fr); gap:4px; background:#0f172a; border:1px solid #7e22ce; padding:5px; border-radius:8px; }
+    .suaka-drawer.open { display:grid; }
+    .suaka-sub-btn { background:#1e1b4b; border:1px solid #6b21a8; color:#f3e8ff; padding:6px 4px; border-radius:6px; font-size:.72rem; font-weight:600; cursor:pointer; }
+    .rebel-drawer { display:none; grid-template-columns:repeat(3,1fr); gap:4px; background:#0f172a; border:1px solid #b91c1c; padding:5px; border-radius:8px; }
+    .rebel-drawer.open { display:grid; }
+    .rebel-sub-btn { background:#450a0a; border:1px solid #991b1b; color:#fecaca; padding:5px 3px; border-radius:6px; font-size:.69rem; font-weight:600; cursor:pointer; }
+    .shadow-drawer { display:none; flex-direction:column; gap:5px; background:#0f172a; border:1px solid #0891b2; padding:6px; border-radius:8px; max-height:260px; overflow-y:auto; }
+    .shadow-drawer.open { display:flex; }
+    .shadow-acc-item { background:rgba(8,51,68,0.45); border:1px solid #155e75; border-radius:6px; overflow:hidden; }
+    .shadow-acc-btn {
+      width:100%; background:rgba(14,116,144,0.32); border:none; color:#67e8f9;
+      padding:6px 7px; font-size:.7rem; font-weight:700; cursor:pointer;
+      display:flex; justify-content:space-between; align-items:center; text-align:left;
+    }
+    .shadow-acc-btn.open { background:rgba(14,116,144,0.62); color:#ffffff; border-bottom:1px solid #155e75; }
+    .shadow-acc-body { display:none; flex-direction:column; gap:4px; padding:5px; }
+    .shadow-acc-body.open { display:flex; }
+    .shadow-kind-title { font-size:.63rem; font-weight:600; color:#a5f3fc; margin-top:2px; }
+    .shadow-sub-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:4px; }
+    .shadow-sub-btn { background:#083344; border:1px solid #0e7490; color:#cffafe; padding:5px 4px; border-radius:5px; font-size:.64rem; font-weight:600; cursor:pointer; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tool-group { display:flex; flex-direction:column; gap:5px; }
+    .tool-btn { display:flex; align-items:center; gap:9px; background:#0f172a; border:2px solid var(--bd); color:var(--txt); padding:6px 8px; border-radius:8px; cursor:pointer; text-align:left; }
+    .tool-btn.active { border-color:#38bdf8; background:#172554; }
+    .tool-btn.pan-btn.active { border-color:#22c55e; background:#052e16; }
+    .tool-btn.move-btn.active { border-color:#06b6d4; background:#083344; }
+    .tool-btn.label-btn.active { border-color:#f59e0b; background:#451a03; }
+    .tool-btn.eraser-btn.active { border-color:#ef4444; background:#450a0a; }
+    .color-dot { width:18px; height:18px; border-radius:4px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px; }
+    .tool-info { display:flex; flex-direction:column; min-width:0; }
+    .tool-title { font-weight:600; font-size:.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tool-desc { font-size:.67rem; color:var(--mut); line-height:1.2; }
+    .controls { margin-top:auto; display:flex; flex-direction:column; gap:6px; padding-top:7px; border-top:1px solid var(--bd); }
+    .action-row { display:flex; gap:5px; }
+    button.btn-sec { flex:1; padding:7px 4px; background:#334155; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:.74rem; font-weight:600; }
+    button.btn-danger { background:#991b1b; }
+    .stats { background:#0f172a; padding:7px 8px; border-radius:6px; font-size:.72rem; color:var(--mut); line-height:1.4; }
+    .credit-footer { text-align:center; font-size:.68rem; color:#64748b; padding-top:2px; font-weight:600; }
+    .canvas-container { flex:1; height:100%; position:relative; background:#1a2421; touch-action:none; overflow:hidden; }
+    canvas { display:block; width:100%; height:100%; touch-action:none; }
+    .top-overlay { position:absolute; top:10px; left:10px; right:10px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; z-index:15; gap:8px; }
+    .top-left-group { display:flex; flex-direction:column; align-items:flex-start; gap:7px; pointer-events:auto; }
+    .top-row-pills { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .menu-toggle-btn, .lang-pill-btn { background:rgba(15,23,42,.94); border:1px solid #38bdf8; color:#f8fafc; padding:7px 10px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .lang-pill-btn { color:#38bdf8; }
+    .live-coord { background:rgba(23,37,33,.92); border:1px solid var(--bd); color:#f8fafc; padding:7px 10px; border-radius:8px; font-size:.78rem; font-weight:600; }
+    .strategic-legend { background:rgba(24,42,37,.92); border:1px solid #3d5a52; border-radius:8px; padding:8px 10px; font-size:.73rem; color:#e2e8f0; display:none; flex-direction:column; gap:5px; }
+    .strategic-legend.visible { display:flex; }
+    .legend-item { display:flex; align-items:center; gap:7px; }
+    .legend-swatch { width:14px; height:14px; border-radius:3px; border:1px solid rgba(255,255,255,.4); }
+    .floating-controls { display:flex; flex-direction:column; gap:6px; pointer-events:auto; position:relative; }
+    .float-btn { width:38px; height:38px; border-radius:8px; background:rgba(23,37,33,.95); border:1px solid var(--bd); color:#f8fafc; font-size:1rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .float-btn.active-float { background:#38bdf8; color:#0f172a; }
+    .float-btn.ss-btn { border-color:#38bdf8; background:rgba(14,116,144,.92); }
+    .float-btn.suaka-float-btn { border-color:#a855f7; background:rgba(59,7,100,.92); }
+    .float-btn.rebel-float-btn { border-color:#ef4444; background:rgba(127,29,29,.92); }
+    .float-btn.shadow-float-btn { border-color:#06b6d4; background:rgba(8,51,68,.92); }
+    .floating-suaka-menu { position:absolute; right:44px; top:160px; background:rgba(15,23,42,.97); border:1px solid #a855f7; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:4px; width:136px; z-index:25; }
+    .floating-suaka-menu.open { display:flex; }
+    .floating-suaka-menu button { background:#1e1b4b; border:1px solid #6b21a8; color:#f3e8ff; padding:6px 8px; border-radius:6px; font-size:.75rem; font-weight:600; cursor:pointer; text-align:left; }
+    .floating-rebel-menu { position:absolute; right:44px; top:160px; background:rgba(15,23,42,.97); border:1px solid #ef4444; border-radius:10px; padding:6px; display:none; grid-template-columns:repeat(3,1fr); gap:4px; width:215px; max-width:calc(100vw - 64px); z-index:25; }
+    .floating-rebel-menu.open { display:grid; }
+    .floating-rebel-menu button { background:#450a0a; border:1px solid #991b1b; color:#fecaca; padding:6px 4px; border-radius:6px; font-size:.7rem; font-weight:600; cursor:pointer; text-align:center; }
+    .floating-shadow-menu { position:absolute; right:44px; top:120px; background:rgba(15,23,42,.97); border:1px solid #06b6d4; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:5px; width:245px; max-width:calc(100vw - 64px); max-height:60dvh; overflow-y:auto; z-index:25; }
+    .floating-shadow-menu.open { display:flex; }
+    .quick-dock {
+      position:fixed; bottom:calc(34px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%);
+      display:flex; align-items:center; gap:5px; background:rgba(15,23,42,.96);
+      border:1.5px solid #38bdf8; padding:6px 8px; border-radius:12px;
+      box-shadow:0 6px 24px rgba(0,0,0,.85); z-index:25;
+      max-width:calc(100vw - 14px); overflow-x:auto; scrollbar-width:none;
+    }
+    .quick-dock::-webkit-scrollbar { display:none; }
+    .dock-btn {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      min-width:48px; height:44px; padding:4px 5px; background:#1e293b;
+      border:1.5px solid #334155; border-radius:8px; color:#e2e8f0;
+      font-size:.64rem; font-weight:700; cursor:pointer; flex-shrink:0; gap:2px;
+    }
+    .dock-btn span.dock-icon { font-size:.95rem; line-height:1; }
+    .dock-btn.active { border-color:#38bdf8; background:#172554; color:#fff; transform:translateY(-2px); }
+    .dock-btn.dock-pan.active { border-color:#22c55e; background:#052e16; }
+    .dock-btn.dock-move.active { border-color:#06b6d4; background:#083344; }
+    .dock-btn.dock-label.active { border-color:#f59e0b; background:#451a03; }
+    .dock-btn.dock-eraser.active { border-color:#ef4444; background:#450a0a; }
+    .dock-btn.dock-undo:active { background:#0284c7; color:#fff; }
+    .dock-btn.dock-clear { border-color:#7f1d1d; background:#450a0a; color:#fca5a5; }
+    .dock-sep { width:1px; height:26px; background:#334155; margin:0 2px; flex-shrink:0; }
+    .promo-ticker {
+      position:fixed; bottom:env(safe-area-inset-bottom, 0px); left:0; right:0; height:26px;
+      background:linear-gradient(90deg, #0f172a, #172554, #0f172a);
+      border-top:1px solid #38bdf8; color:#fef08a; font-size:.73rem; font-weight:700;
+      display:flex; align-items:center; overflow:hidden; z-index:26; cursor:pointer;
+    }
+    .promo-track {
+      display:inline-block; white-space:nowrap; padding-left:100%;
+      animation:marqueeScroll 22s linear infinite;
+    }
+    .promo-ticker:hover .promo-track { animation-play-state:paused; }
+    @keyframes marqueeScroll {
+      0% { transform:translateX(0); }
+      100% { transform:translateX(-100%); }
+    }
+    .donate-modal-backdrop {
+      position:fixed; inset:0; background:rgba(2,6,23,0.78);
+      display:none; align-items:center; justify-content:center; z-index:50; padding:16px;
+    }
+    .donate-modal-backdrop.open { display:flex; }
+    .donate-modal {
+      background:#1e293b; border:1.5px solid #38bdf8; border-radius:14px;
+      padding:16px; width:100%; max-width:340px; display:flex; flex-direction:column; gap:10px;
+      box-shadow:0 12px 32px rgba(0,0,0,0.85); text-align:center;
+    }
+    .donate-modal h2 { font-size:1rem; color:#38bdf8; }
+    .donate-modal p { font-size:.78rem; color:#cbd5e1; line-height:1.4; }
+    .donate-link-btn {
+      display:block; width:100%; padding:10px; border-radius:8px; font-size:.82rem; font-weight:700;
+      text-decoration:none; color:#fff; border:none; cursor:pointer;
+    }
+    .btn-dana { background:#0284c7; }
+    .btn-paypal { background:#2563eb; }
+    .btn-tiktok { background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; }
+    .btn-close-modal { background:#334155; color:#e2e8f0; padding:8px; border-radius:8px; border:none; font-size:.78rem; font-weight:600; cursor:pointer; }
+    @media (max-width:768px) {
+      .sidebar { position:absolute; top:0; left:0; bottom:0; width:280px; max-width:85vw; box-shadow:6px 0 24px rgba(0,0,0,.65); }
+      .sidebar.collapsed { transform:translateX(-105%); width:280px; padding:11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-box">
+        <h1 id="txtTitle">🏰 Salvage Territory</h1>
+        <span class="brand-sub">by Yona S103</span>
+      </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="btnLangSide" onclick="toggleLang()">🌐 EN</button>
+        <button class="close-sidebar-btn" id="btnClose" onclick="toggleSidebar()">✕ Tutup</button>
+      </div>
+    </div>
+    <div class="coord-jump">
+      <span style="font-size:.78rem;color:#94a3b8;">X:</span>
+      <input type="number" id="jumpX" min="1" max="2400" value="1200" />
+      <span style="font-size:.78rem;color:#94a3b8;">Y:</span>
+      <input type="number" id="jumpY" min="1" max="2400" value="1200" />
+      <button id="btnGo" onclick="jumpToInput()">Ke Lokasi</button>
+    </div>
+    <div class="landmark-grid">
+      <button class="landmark-btn" id="btnCastle" onclick="jumpToCoord(1200,1200)">🏰 Kastil</button>
+      <button class="landmark-btn" id="btnFull" onclick="fitWholeMap()">🌐 Full Map</button>
+      <button class="landmark-btn" id="btnSuakaSide" onclick="toggleSuakaSide()">😈 Suaka ▾</button>
+      <button class="landmark-btn" id="btnRebelSide" onclick="toggleRebelSide()">⚔️ Pemberontak ▾</button>
+      <button class="landmark-btn" id="btnShadowSide" style="grid-column:span 2;" onclick="toggleShadowSide()">🛰️ Fasilitas (Lvl 1–4) ▾</button>
+    </div>
+    <div class="suaka-drawer" id="suakaDrawer">
+      <button class="suaka-sub-btn" id="sSide1" onclick="jumpToCoord(1196,1500);toggleSuakaSide(false)">⬆️ Suaka 01</button>
+      <button class="suaka-sub-btn" id="sSide2" onclick="jumpToCoord(900,1196);toggleSuakaSide(false)">⬅️ Suaka 02</button>
+      <button class="suaka-sub-btn" id="sSide3" onclick="jumpToCoord(1196,900);toggleSuakaSide(false)">⬇️ Suaka 03</button>
+      <button class="suaka-sub-btn" id="sSide4" onclick="jumpToCoord(1500,1196);toggleSuakaSide(false)">➡️ Suaka 04</button>
+    </div>
+    <div class="rebel-drawer" id="rebelDrawer"></div>
+    <div class="shadow-drawer" id="shadowDrawer"></div>
+    <div class="tool-group" id="toolList"></div>
+    <div class="stats" id="statsBox"></div>
+    <div class="controls">
+      <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="toggleZone" checked /> <span id="lblZone">Tampilkan Zona Wilayah (WP & MB)</span>
+      </label>
+      <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="toggleCoords" /> <span id="lblCoords">Tampilkan Angka Koordinat di Grid</span>
+      </label>
+      <div class="action-row">
+        <button class="btn-sec" id="btnPhoto" onclick="takeScreenshot()">📸 PNG</button>
+        <button class="btn-sec" id="btnSave" onclick="exportJSON()">💾 Simpan</button>
+        <button class="btn-sec" id="btnLoad" onclick="importJSON()">📂 Muat</button>
+        <button class="btn-sec btn-danger" id="btnClear" onclick="clearMap()">🗑️ Erase All</button>
+      </div>
+      <div class="credit-footer">Salvage Territory • by Yona S103</div>
+    </div>
+  </div>
+
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="hexCanvas"></canvas>
+    <div class="top-overlay">
+      <div class="top-left-group">
+        <div class="top-row-pills">
+          <button class="menu-toggle-btn" id="btnMenu" onclick="toggleSidebar()">☰ Menu</button>
+          <button class="lang-pill-btn" id="btnLangTop" onclick="toggleLang()">🌐 EN</button>
+          <div class="live-coord" id="liveCoord">📍 X: 1200, Y: 1200</div>
+        </div>
+        <div class="strategic-legend" id="strategicLegend">
+          <div style="font-weight:700;color:#94a3b8;" id="legTitle">Zona Sumber Daya</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#b9cbb9;"></span><span id="leg1">Lvl. 1–5 (Luar)</span></div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#6f967c;"></span><span id="leg2">Lvl. 6–7 (Tengah)</span></div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#416d52;"></span><span id="leg3">Lvl. 8 (Inti Kastil)</span></div>
+        </div>
+      </div>
+      <div class="floating-controls">
+        <button class="float-btn" onclick="smoothZoomAtCenter(1.45)">➕</button>
+        <button class="float-btn" onclick="smoothZoomAtCenter(0.68)">➖</button>
+        <button class="float-btn" onclick="fitWholeMap()">🌐</button>
+        <button class="float-btn" onclick="jumpToCoord(1200,1200)">🏰</button>
+        <button class="float-btn suaka-float-btn" id="btnFloatSuaka" onclick="toggleFloatSuaka()">😈</button>
+        <button class="float-btn rebel-float-btn" id="btnFloatRebel" onclick="toggleFloatRebel()">⚔️</button>
+        <button class="float-btn shadow-float-btn" id="btnFloatShadow" onclick="toggleFloatShadow()">🛰️</button>
+        <button class="float-btn ss-btn" onclick="takeScreenshot()">📸</button>
+        <div class="floating-suaka-menu" id="floatingSuakaMenu">
+          <button id="sFloat1" onclick="jumpToCoord(1196,1500);toggleFloatSuaka(false)">⬆️ Suaka 01</button>
+          <button id="sFloat2" onclick="jumpToCoord(900,1196);toggleFloatSuaka(false)">⬅️ Suaka 02</button>
+          <button id="sFloat3" onclick="jumpToCoord(1196,900);toggleFloatSuaka(false)">⬇️ Suaka 03</button>
+          <button id="sFloat4" onclick="jumpToCoord(1500,1196);toggleFloatSuaka(false)">➡️ Suaka 04</button>
+        </div>
+        <div class="floating-rebel-menu" id="floatingRebelMenu"></div>
+        <div class="floating-shadow-menu" id="floatingShadowMenu"></div>
+      </div>
+    </div>
+    <div class="quick-dock" id="quickDock"></div>
+    <div class="promo-ticker" onclick="openDonateModal()">
+      <div class="promo-track" id="promoTrack"></div>
+    </div>
+  </div>
+
+  <div class="donate-modal-backdrop" id="donateBackdrop" onclick="closeDonateModal(event)">
+    <div class="donate-modal" onclick="event.stopPropagation()">
+      <h2 id="donTitle">☕ Traktir Kopi • Yona S103</h2>
+      <p id="donDesc">Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.</p>
+      <a class="donate-link-btn btn-dana" id="btnDanaLink" href="https://dana.id" target="_blank" rel="noopener">💙 Dukung via DANA Bisnis / QRIS (ID)</a>
+      <a class="donate-link-btn btn-paypal" id="btnPaypalLink" href="https://paypal.me" target="_blank" rel="noopener">💳 Support via PayPal (Global / EN)</a>
+      <a class="donate-link-btn btn-tiktok" id="btnTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok @ttyona_s103</a>
+      <button class="btn-close-modal" id="btnCloseDonate" onclick="closeDonateModal()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 👇 EDIT TEKS BERJALAN & LINK DONASI DI SINI SAJA 👇
+    // ============================================================
+    const PROMO_CONFIG = {
+      textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103)! Traktir kopi via DANA Bisnis / QRIS agar peta & fitur terus update • [Klik di Sini] ❤️',
+      textEn: '☕ Support Salvage Territory (by Yona S103)! Buy me a coffee via PayPal to keep the map & features updated • [Click Here] ❤️',
+      danaLink: 'https://dana.id',
+      paypalLink: 'https://paypal.me',
+      tiktokLink: 'https://tiktok.com'
+    };
+    // ============================================================
+
+    document.addEventListener('selectstart', e => {
+      if (e.target.tagName !== 'INPUT') e.preventDefault();
+    });
+    document.addEventListener('gesturestart', e => e.preventDefault());
+
+    const canvas = document.getElementById('hexCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const container = document.getElementById('canvasContainer');
+    const sidebar = document.getElementById('sidebar');
+    const strategicLegend = document.getElementById('strategicLegend');
+
+    const MAP_MIN = 1, MAP_MAX = 2400, SQRT3 = 1.5;
+    const COS_A = [1, 0.5, -0.5, -1, -0.5, 0.5];
+    const SIN_A = [0, 0.75, 0.75, 0, -0.75, -0.75];
+    const ISO_K = Math.SQRT1_2;
+
+    const CASTLE_CENTER = { x: 1200, y: 1200 };
+    const COMPLEX_BOUNDS = { minX: 1192, maxX: 1208, minY: 1191, maxY: 1208 };
+    const GUARD_TOWERS = [
+      { name: 'BD', en: 'SW Tower', id: 'Menara Barat Daya', x: 1193, y: 1192 },
+      { name: 'BL', en: 'NW Tower', id: 'Menara Barat Laut', x: 1193, y: 1207 },
+      { name: 'TL', en: 'NE Tower', id: 'Menara Timur Laut', x: 1207, y: 1207 },
+      { name: 'TG', en: 'SE Tower', id: 'Menara Tenggara', x: 1207, y: 1192 }
+    ];
+    const SANCTUARIES = [
+      { id: 'SK01', labelId: 'SUAKA 01', labelEn: 'SANCTUARY 01', x: 1196, y: 1500 },
+      { id: 'SK02', labelId: 'SUAKA 02', labelEn: 'SANCTUARY 02', x: 900, y: 1196 },
+      { id: 'SK03', labelId: 'SUAKA 03', labelEn: 'SANCTUARY 03', x: 1196, y: 900 },
+      { id: 'SK04', labelId: 'SUAKA 04', labelEn: 'SANCTUARY 04', x: 1500, y: 1196 }
+    ];
+    const REBEL_CITIES = [
+      { id: 'KP01', shortId: 'KP 01', shortEn: 'RC 01', labelId: 'PEMBERONTAK 01', labelEn: 'REBEL CITY 01', x: 656, y: 1542 },
+      { id: 'KP02', shortId: 'KP 02', shortEn: 'RC 02', labelId: 'PEMBERONTAK 02', labelEn: 'REBEL CITY 02', x: 656, y: 1209 },
+      { id: 'KP03', shortId: 'KP 03', shortEn: 'RC 03', labelId: 'PEMBERONTAK 03', labelEn: 'REBEL CITY 03', x: 656, y: 822 },
+      { id: 'KP04', shortId: 'KP 04', shortEn: 'RC 04', labelId: 'PEMBERONTAK 04', labelEn: 'REBEL CITY 04', x: 849, y: 656 },
+      { id: 'KP05', shortId: 'KP 05', shortEn: 'RC 05', labelId: 'PEMBERONTAK 05', labelEn: 'REBEL CITY 05', x: 1182, y: 656 },
+      { id: 'KP06', shortId: 'KP 06', shortEn: 'RC 06', labelId: 'PEMBERONTAK 06', labelEn: 'REBEL CITY 06', x: 1569, y: 656 },
+      { id: 'KP07', shortId: 'KP 07', shortEn: 'RC 07', labelId: 'PEMBERONTAK 07', labelEn: 'REBEL CITY 07', x: 1736, y: 822 },
+      { id: 'KP08', shortId: 'KP 08', shortEn: 'RC 08', labelId: 'PEMBERONTAK 08', labelEn: 'REBEL CITY 08', x: 1736, y: 1209 },
+      { id: 'KP09', shortId: 'KP 09', shortEn: 'RC 09', labelId: 'PEMBERONTAK 09', labelEn: 'REBEL CITY 09', x: 1736, y: 1542 },
+      { id: 'KP10', shortId: 'KP 10', shortEn: 'RC 10', labelId: 'PEMBERONTAK 10', labelEn: 'REBEL CITY 10', x: 1569, y: 1736 },
+      { id: 'KP11', shortId: 'KP 11', shortEn: 'RC 11', labelId: 'PEMBERONTAK 11', labelEn: 'REBEL CITY 11', x: 1209, y: 1736 },
+      { id: 'KP12', shortId: 'KP 12', shortEn: 'RC 12', labelId: 'PEMBERONTAK 12', labelEn: 'REBEL CITY 12', x: 849, y: 1736 }
+    ];
+    const SHADOW_BUILDINGS = [
+      { id: 'GS4-01', lvl: 4, kind: 'armory', labelId: 'GUDANG SENJATA LVL 4', labelEn: 'SHADOW ARMORY LVL 4', x: 881, y: 1029 },
+      { id: 'GS4-02', lvl: 4, kind: 'armory', labelId: 'GUDANG SENJATA LVL 4', labelEn: 'SHADOW ARMORY LVL 4', x: 1182, y: 1601 },
+      { id: 'GS4-03', lvl: 4, kind: 'armory', labelId: 'GUDANG SENJATA LVL 4', labelEn: 'SHADOW ARMORY LVL 4', x: 1524, y: 1029 },
+      { id: 'PJ4-01', lvl: 4, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 4', labelEn: 'SHADOW OUTPOST LVL 4', x: 881, y: 1376 },
+      { id: 'PJ4-02', lvl: 4, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 4', labelEn: 'SHADOW OUTPOST LVL 4', x: 1182, y: 791 },
+      { id: 'PJ4-03', lvl: 4, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 4', labelEn: 'SHADOW OUTPOST LVL 4', x: 1524, y: 1376 },
+      { id: 'BK3-01', lvl: 3, kind: 'workshop', labelId: 'BENGKEL BAYANGAN LVL 3', labelEn: 'SHADOW WORKSHOP LVL 3', x: 791, y: 1151 },
+      { id: 'BK3-02', lvl: 3, kind: 'workshop', labelId: 'BENGKEL BAYANGAN LVL 3', labelEn: 'SHADOW WORKSHOP LVL 3', x: 1029, y: 1601 },
+      { id: 'BK3-03', lvl: 3, kind: 'workshop', labelId: 'BENGKEL BAYANGAN LVL 3', labelEn: 'SHADOW WORKSHOP LVL 3', x: 1452, y: 791 },
+      { id: 'BK3-04', lvl: 3, kind: 'workshop', labelId: 'BENGKEL BAYANGAN LVL 3', labelEn: 'SHADOW WORKSHOP LVL 3', x: 1601, y: 1299 },
+      { id: 'LP3-01', lvl: 3, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 3', labelEn: 'SHADOW FIELD LVL 3', x: 791, y: 1299 },
+      { id: 'LP3-02', lvl: 3, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 3', labelEn: 'SHADOW FIELD LVL 3', x: 1029, y: 791 },
+      { id: 'LP3-03', lvl: 3, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 3', labelEn: 'SHADOW FIELD LVL 3', x: 1452, y: 1601 },
+      { id: 'LP3-04', lvl: 3, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 3', labelEn: 'SHADOW FIELD LVL 3', x: 1601, y: 1151 },
+      { id: 'BT3-01', lvl: 3, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 3', labelEn: 'HIDDEN WORKSHOP LVL 3', x: 791, y: 791 },
+      { id: 'BT3-02', lvl: 3, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 3', labelEn: 'HIDDEN WORKSHOP LVL 3', x: 791, y: 1601 },
+      { id: 'BT3-03', lvl: 3, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 3', labelEn: 'HIDDEN WORKSHOP LVL 3', x: 1601, y: 791 },
+      { id: 'BT3-04', lvl: 3, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 3', labelEn: 'HIDDEN WORKSHOP LVL 3', x: 1601, y: 1601 },
+      { id: 'GS2-01', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 507, y: 957 },
+      { id: 'GS2-02', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 507, y: 1601 },
+      { id: 'GS2-03', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 849, y: 507 },
+      { id: 'GS2-04', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 957, y: 1902 },
+      { id: 'GS2-05', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 1601, y: 507 },
+      { id: 'GS2-06', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 1601, y: 1902 },
+      { id: 'GS2-07', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 1902, y: 791 },
+      { id: 'GS2-08', lvl: 2, kind: 'armory', labelId: 'GUDANG SENJATA LVL 2', labelEn: 'SHADOW ARMORY LVL 2', x: 1902, y: 1601 },
+      { id: 'PJ2-01', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 507, y: 1106 },
+      { id: 'PJ2-02', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 656, y: 1452 },
+      { id: 'PJ2-03', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 957, y: 701 },
+      { id: 'PJ2-04', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 1106, y: 1857 },
+      { id: 'PJ2-05', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 1299, y: 507 },
+      { id: 'PJ2-06', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 1407, y: 1736 },
+      { id: 'PJ2-07', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 1736, y: 957 },
+      { id: 'PJ2-08', lvl: 2, kind: 'outpost', labelId: 'POS JAGA BAYANGAN LVL 2', labelEn: 'SHADOW OUTPOST LVL 2', x: 1902, y: 1299 },
+      { id: 'AL2-01', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 507, y: 1421 },
+      { id: 'AL2-02', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 656, y: 1029 },
+      { id: 'AL2-03', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1029, y: 507 },
+      { id: 'AL2-04', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1029, y: 1736 },
+      { id: 'AL2-05', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1452, y: 656 },
+      { id: 'AL2-06', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1452, y: 1857 },
+      { id: 'AL2-07', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1736, y: 1421 },
+      { id: 'AL2-08', lvl: 2, kind: 'arena', labelId: 'ARENA LATIHAN BAYANGAN LVL 2', labelEn: 'SHADOW ARENA LVL 2', x: 1902, y: 1029 },
+      { id: 'DP1-01', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 431, y: 1299 },
+      { id: 'DP1-02', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 507, y: 656 },
+      { id: 'DP1-03', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 701, y: 1902 },
+      { id: 'DP1-04', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 1106, y: 431 },
+      { id: 'DP1-05', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 1254, y: 2006 },
+      { id: 'DP1-06', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 1736, y: 507 },
+      { id: 'DP1-07', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 1902, y: 1704 },
+      { id: 'DP1-08', lvl: 1, kind: 'depot', labelId: 'DEPOT BAYANGAN LVL 1', labelEn: 'SHADOW DEPOT LVL 1', x: 2006, y: 1151 },
+      { id: 'LP1-01', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 507, y: 507 },
+      { id: 'LP1-02', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 507, y: 1299 },
+      { id: 'LP1-03', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 507, y: 1857 },
+      { id: 'LP1-04', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 1106, y: 507 },
+      { id: 'LP1-05', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 1299, y: 1902 },
+      { id: 'LP1-06', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 1902, y: 507 },
+      { id: 'LP1-07', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 1902, y: 1151 },
+      { id: 'LP1-08', lvl: 1, kind: 'field', labelId: 'LAPANGAN BAYANGAN LVL 1', labelEn: 'SHADOW FIELD LVL 1', x: 1902, y: 1902 },
+      { id: 'PS1-01', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 507, y: 791 },
+      { id: 'PS1-02', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 507, y: 1736 },
+      { id: 'PS1-03', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 656, y: 507 },
+      { id: 'PS1-04', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 791, y: 1857 },
+      { id: 'PS1-05', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 1452, y: 507 },
+      { id: 'PS1-06', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 1736, y: 1902 },
+      { id: 'PS1-07', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 1902, y: 656 },
+      { id: 'PS1-08', lvl: 1, kind: 'market', labelId: 'PASAR BAYANGAN LVL 1', labelEn: 'SHADOW MARKET LVL 1', x: 1902, y: 1421 },
+      { id: 'BT1-01', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 656, y: 656 },
+      { id: 'BT1-02', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 656, y: 1736 },
+      { id: 'BT1-03', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 656 },
+      { id: 'BT1-04', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 1736 }
+    ];
+    let curLang = 'id';
+    const I18N = {
+      id: {
+        title: '🏰 Salvage Territory', close: '✕ Tutup', go: 'Ke Lokasi', castle: '🏰 Kastil',
+        suaka: '😈 Suaka', rebel: '⚔️ Pemberontak', shadow: '🛰️ Fasilitas (Lvl 1–4)', full: '🌐 Full Map', s1: '⬆️ Suaka 01', s2: '⬅️ Suaka 02',
+        s3: '⬇️ Suaka 03', s4: '➡️ Suaka 04', zone: 'Tampilkan Zona Wilayah (WP & MB)',
+        coords: 'Tampilkan Angka Koordinat di Grid', save: '💾 Simpan', load: '📂 Muat',
+        legTitle: 'Zona Sumber Daya', leg1: 'Lvl. 1–5 (Luar)', leg2: 'Lvl. 6–7 (Tengah)', leg3: 'Lvl. 8 (Inti Kastil)',
+        castleTxt: '🏰 KASTIL', centerCastle: 'Pusat Kastil', complex: 'Kompleks Pusat',
+        forbidden: 'Zona Terlarang', residential: 'Zona Permukiman', outside: 'Luar Peta (1 - 2400)',
+        fullBadge: '🌐 Peta Penuh (2400 × 2400)', totalObj: 'Total Objek', area: 'Wilayah',
+        promptName: 'Masukkan nama anggota / nomor slot (kosongkan untuk hapus nama):',
+        alertTap: 'Ketuk salah satu Compound atau bangunan yang sudah terpasang untuk memberi nama!',
+        confirmClear: 'Hapus SEMUA bangunan dan pembatas di peta?',
+        promptExport: 'Salin kode layout ini untuk disimpan:',
+        promptImport: 'Tempel kode layout JSON di sini:',
+        alertInvalid: 'Format kode tidak valid!',
+        donTitle: '☕ Traktir Kopi • Yona S103',
+        donDesc: 'Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.',
+        donDana: '💙 Dukung via DANA Bisnis / QRIS (ID)',
+        donPaypal: '💳 Support via PayPal (Global / EN)',
+        donTiktok: '🎵 TikTok @ttyona_s103',
+        donClose: 'Tutup',
+        tools: {
+          pan: { name: 'Geser Peta (Pan)', desc: 'Geser layar bebas tanpa pasang', dock: 'Geser' },
+          move: { name: 'Pindah Bangunan (Move)', desc: 'Seret bangunan terpasang ke petak baru', dock: 'Pindah' },
+          label: { name: 'Beri Nama / Nomor', desc: 'Tap bangunan untuk isi nama di tengah', dock: 'Nama' },
+          eraser: { name: 'Penghapus (Eraser)', desc: 'Tap bangunan untuk hapus (atau tap ulang)', dock: 'Hapus' },
+          watchpost: { name: 'Watchpost / Outpost (WP)', desc: '1 tile • Tap ulang bangunan = hapus cepat', dock: 'WP' },
+          seat: { name: 'Alliance Seat (MB Aliansi)', desc: '19 tiles • Tap ulang bangunan = hapus cepat', dock: 'MB' },
+          compound: { name: 'Compound (Markas Pemain)', desc: '7 tiles • Tap ulang bangunan = hapus cepat', dock: 'Compound' },
+          rss: { name: 'Alliance RSS (Tambang Aliansi)', desc: '7 tiles • Tap ulang bangunan = hapus cepat', dock: 'RSS' },
+          barrier: { name: 'Pembatas / Rintangan Alam', desc: '1 tile • Tap ulang = hapus cepat', dock: 'Batas' }
+        }
+      },
+      en: {
+        title: '🏰 Salvage Territory', close: '✕ Close', go: 'Go', castle: '🏰 Castle',
+        suaka: '😈 Sanctuary', rebel: '⚔️ Rebel City', shadow: '🛰️ Facilities (Lvl 1–4)', full: '🌐 Full Map', s1: '⬆️ Sanctuary 01', s2: '⬅️ Sanctuary 02',
+        s3: '⬇️ Sanctuary 03', s4: '➡️ Sanctuary 04', zone: 'Show Territory Zones (WP & MB)',
+        coords: 'Show Grid Coordinates', save: '💾 Save', load: '📂 Load',
+        legTitle: 'Resource Zones', leg1: 'Lvl. 1–5 (Outer)', leg2: 'Lvl. 6–7 (Middle)', leg3: 'Lvl. 8 (Castle Core)',
+        castleTxt: '🏰 CASTLE', centerCastle: 'Center Castle', complex: 'Central Complex',
+        forbidden: 'Forbidden Zone', residential: 'Residential Zone', outside: 'Outside Map (1 - 2400)',
+        fullBadge: '🌐 Full Map (2400 × 2400)', totalObj: 'Total Objects', area: 'Territory',
+        promptName: 'Enter member name / slot number (leave empty to clear):',
+        alertTap: 'Tap an existing Compound or building to set its name!',
+        confirmClear: 'Erase ALL buildings and barriers on the map?',
+        promptExport: 'Copy this layout code to save:',
+        promptImport: 'Paste JSON layout code here:',
+        alertInvalid: 'Invalid code format!',
+        donTitle: '☕ Buy Me a Coffee • Yona S103',
+        donDesc: 'Thank you for using Salvage Territory! Your support keeps map data & new features coming.',
+        donDana: '💙 Support via DANA Business / QRIS (ID)',
+        donPaypal: '💳 Support via PayPal (Global / EN)',
+        donTiktok: '🎵 TikTok @ttyona_s103',
+        donClose: 'Close',
+        tools: {
+          pan: { name: 'Pan Map', desc: 'Move around freely without placing', dock: 'Pan' },
+          move: { name: 'Move Building', desc: 'Drag an existing building to a new tile', dock: 'Move' },
+          label: { name: 'Set Name / Slot', desc: 'Tap building to place big name in center', dock: 'Name' },
+          eraser: { name: 'Eraser', desc: 'Tap building to remove (or tap again)', dock: 'Erase' },
+          watchpost: { name: 'Watchpost / Outpost (WP)', desc: '1 tile • Tap existing to quick-remove', dock: 'WP' },
+          seat: { name: 'Alliance Seat (MB)', desc: '19 tiles • Tap existing to quick-remove', dock: 'MB' },
+          compound: { name: 'Compound (Player Base)', desc: '7 tiles • Tap existing to quick-remove', dock: 'Compound' },
+          rss: { name: 'Alliance RSS (Resource)', desc: '7 tiles • Tap existing to quick-remove', dock: 'RSS' },
+          barrier: { name: 'Natural Barrier / Obstacle', desc: '1 tile • Tap existing to quick-remove', dock: 'Barrier' }
+        }
+      }
+    };
+
+    const TOOLS = {
+      pan: { id: 'pan', icon: '✋', dockClass: 'dock-pan', isPan: true },
+      move: { id: 'move', icon: '🔄', dockClass: 'dock-move', isMove: true },
+      label: { id: 'label', icon: '🏷️', dockClass: 'dock-label', isLabel: true },
+      eraser: { id: 'eraser', icon: '🧹', dockClass: 'dock-eraser', isEraser: true },
+      watchpost: { id: 'watchpost', color: '#3b82f6', zoneColor: 'rgba(59,130,246,0.30)', sizeRadius: 0, zoneType: 'watchpost', short: 'WP', dockIcon: '🔵' },
+      seat: { id: 'seat', color: '#eab308', zoneColor: 'rgba(234,179,8,0.30)', sizeRadius: 2, zoneType: 'seat', short: 'MB', dockIcon: '🟡' },
+      compound: { id: 'compound', color: '#10b981', sizeRadius: 1, zoneType: null, short: '', dockIcon: '🟢' },
+      rss: { id: 'rss', color: '#a855f7', sizeRadius: 1, zoneType: null, short: 'RSS', dockIcon: '🟣' },
+      barrier: { id: 'barrier', color: '#64748b', sizeRadius: 0, zoneType: null, short: '🧱', dockIcon: '🧱' }
+    };
+
+    (function initDismissibleTicker() {
+      PROMO_CONFIG.tiktokLink = 'https://tiktok.com';
+      const ticker = document.querySelector('.promo-ticker');
+      if (ticker && !ticker.querySelector('.close-ticker-btn')) {
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'close-ticker-btn';
+        closeBtn.innerText = '✕';
+        closeBtn.style.cssText = 'position:absolute;right:0;top:0;bottom:0;width:28px;background:#0f172a;border:none;border-left:1px solid #38bdf8;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer;z-index:28;';
+        closeBtn.onclick = (e) => {
+          e.stopPropagation();
+          ticker.style.display = 'none';
+          const dock = document.getElementById('quickDock');
+          if (dock) dock.style.bottom = 'calc(14px + env(safe-area-inset-bottom, 0px))';
+        };
+        ticker.appendChild(closeBtn);
+      }
+    })();
+
+    function openDonateModal() {
+      document.getElementById('donateBackdrop').classList.add('open');
+    }
+    function closeDonateModal(e) {
+      if (!e || e.target.id === 'donateBackdrop') {
+        document.getElementById('donateBackdrop').classList.remove('open');
+      }
+    }
+
+    function getDynamicMinHexSize() {
+      const span = 2400 * SQRT3 * ISO_K * 2;
+      return Math.min((canvas.width * 0.92) / span, (canvas.height * 0.92) / span);
+    }
+    const MAX_HEX_SIZE = 54;
+
+    let hexSize = 22, offsetX = 0, offsetY = 0;
+    let targetHexSize = 22, zoomAnchorScreen = { x: 0, y: 0 }, zoomAnchorUnitWorld = { x: 0, y: 0 }, isAnimatingCamera = false;
+    let panVelocityX = 0, panVelocityY = 0, isInertiaRunning = false, lastMoveTime = 0;
+    let hoverTile = null, selectedTool = 'compound', placedBuildings = [];
+    let movingBuilding = null, moveOriginPos = null, moveTargetTile = null;
+
+    const occupiedMap = new Map();
+    let cachedWpZoneList = [], cachedMbZoneList = [], cachedWpZoneSet = new Set(), cachedMbZoneSet = new Set();
+    let cachedTotalZoneCount = 0, cachedCounts = { watchpost: 0, seat: 0, compound: 0, totalRss: 0, barrier: 0 };
+
+    function rebuildSpatialCache() {
+      occupiedMap.clear();
+      cachedWpZoneSet.clear();
+      cachedMbZoneSet.clear();
+      cachedWpZoneList = [];
+      cachedMbZoneList = [];
+      const uniqueAllZones = new Set();
+      const counts = { watchpost: 0, seat: 0, compound: 0, rss: 0, barrier: 0 };
+
+      for (let i = 0; i < placedBuildings.length; i++) {
+        const b = placedBuildings[i];
+        if (b === movingBuilding) continue;
+        if (b.type === 'rss1' || b.type === 'rss2' || b.type === 'rss3' || b.type === 'rss4') b.type = 'rss';
+        const def = TOOLS[b.type];
+        if (!def) continue;
+
+        counts[b.type] = (counts[b.type] || 0) + 1;
+        const fp = getFootprintTiles(b.x, b.y, def.sizeRadius);
+        for (let j = 0; j < fp.length; j++) occupiedMap.set(key(fp[j].x, fp[j].y), b);
+
+        if (def.zoneType) {
+          const zTiles = getZoneTiles(b.x, b.y, def.zoneType);
+          for (let k = 0; k < zTiles.length; k++) {
+            const zt = zTiles[k], zk = key(zt.x, zt.y);
+            uniqueAllZones.add(zk);
+            if (def.zoneType === 'watchpost') {
+              if (!cachedWpZoneSet.has(zk)) { cachedWpZoneSet.add(zk); cachedWpZoneList.push(zt); }
+            } else {
+              if (!cachedMbZoneSet.has(zk)) { cachedMbZoneSet.add(zk); cachedMbZoneList.push(zt); }
+            }
+          }
+        }
+      }
+
+      cachedTotalZoneCount = uniqueAllZones.size;
+      cachedCounts = {
+        watchpost: counts.watchpost || 0,
+        seat: counts.seat || 0,
+        compound: counts.compound || 0,
+        totalRss: counts.rss || 0,
+        barrier: counts.barrier || 0
+      };
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      const t = I18N[curLang];
+      document.getElementById('statsBox').innerHTML =
+        '<b>' + t.totalObj + ':</b> ' + placedBuildings.length + ' &nbsp;|&nbsp; <b>' + t.area + ':</b> ' + cachedTotalZoneCount + ' tiles<br>' +
+        '<span style="font-size:0.69rem">WP: ' + cachedCounts.watchpost + ' | MB: ' + cachedCounts.seat + ' | Compound: ' + cachedCounts.compound + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>';
+    }
+
+    const activePointers = new Map();
+    let isDragging = false, dragMoved = false, pointerDownPos = { x: 0, y: 0 }, lastPanPos = { x: 0, y: 0 }, pinchState = null;
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('collapsed');
+      setTimeout(resizeCanvas, 230);
+    }
+
+    function toggleSuakaSide(force) {
+      const d = document.getElementById('suakaDrawer'), b = document.getElementById('btnSuakaSide');
+      const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
+      if (next) { toggleRebelSide(false); toggleShadowSide(false); }
+      d.classList.toggle('open', next);
+      b.classList.toggle('active-toggle', next);
+      b.innerText = I18N[curLang].suaka + (next ? ' ▴' : ' ▾');
+    }
+
+    function toggleRebelSide(force) {
+      const d = document.getElementById('rebelDrawer'), b = document.getElementById('btnRebelSide');
+      const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
+      if (next) { toggleSuakaSide(false); toggleShadowSide(false); }
+      d.classList.toggle('open', next);
+      b.classList.toggle('active-rebel', next);
+      b.innerText = I18N[curLang].rebel + (next ? ' ▴' : ' ▾');
+    }
+
+    function toggleShadowSide(force) {
+      const d = document.getElementById('shadowDrawer'), b = document.getElementById('btnShadowSide');
+      const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
+      if (next) { toggleSuakaSide(false); toggleRebelSide(false); }
+      d.classList.toggle('open', next);
+      b.classList.toggle('active-shadow', next);
+      b.innerText = I18N[curLang].shadow + (next ? ' ▴' : ' ▾');
+    }
+
+    function toggleFloatSuaka(force) {
+      const m = document.getElementById('floatingSuakaMenu'), b = document.getElementById('btnFloatSuaka');
+      const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
+      if (next) { toggleFloatRebel(false); toggleFloatShadow(false); }
+      m.classList.toggle('open', next);
+      b.classList.toggle('active-float', next);
+    }
+
+    function toggleFloatRebel(force) {
+      const m = document.getElementById('floatingRebelMenu'), b = document.getElementById('btnFloatRebel');
+      const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
+      if (next) { toggleFloatSuaka(false); toggleFloatShadow(false); }
+      m.classList.toggle('open', next);
+      b.classList.toggle('active-float', next);
+    }
+
+    function toggleFloatShadow(force) {
+      const m = document.getElementById('floatingShadowMenu'), b = document.getElementById('btnFloatShadow');
+      const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
+      if (next) { toggleFloatSuaka(false); toggleFloatRebel(false); }
+      m.classList.toggle('open', next);
+      b.classList.toggle('active-float', next);
+    }
+
+    function buildLandmarkMenus() {
+      const sideDrawer = document.getElementById('rebelDrawer');
+      const floatMenu = document.getElementById('floatingRebelMenu');
+      sideDrawer.innerHTML = '';
+      floatMenu.innerHTML = '';
+      REBEL_CITIES.forEach(rc => {
+        const lbl = curLang === 'id' ? rc.shortId : rc.shortEn;
+        const sBtn = document.createElement('button');
+        sBtn.className = 'rebel-sub-btn';
+        sBtn.innerText = '⚔️ ' + lbl;
+        sBtn.onclick = () => { jumpToCoord(rc.x, rc.y); toggleRebelSide(false); if (window.innerWidth <= 768) sidebar.classList.add('collapsed'); };
+        sideDrawer.appendChild(sBtn);
+
+        const fBtn = document.createElement('button');
+        fBtn.innerText = '⚔️ ' + lbl;
+        fBtn.onclick = () => { jumpToCoord(rc.x, rc.y); toggleFloatRebel(false); };
+        floatMenu.appendChild(fBtn);
+      });
+
+      const shSide = document.getElementById('shadowDrawer');
+      const shFloat = document.getElementById('floatingShadowMenu');
+      shSide.innerHTML = '';
+      shFloat.innerHTML = '';
+
+      const GROUPS = [
+        {
+          lvl: 4,
+          titleId: '🔷 LEVEL 4 (6 Titik)',
+          titleEn: '🔷 LEVEL 4 (6 Sites)',
+          kinds: [
+            { kind: 'armory', nameId: 'Gudang Senjata Lvl. 4', nameEn: 'Shadow Armory Lvl. 4' },
+            { kind: 'outpost', nameId: 'Pos Jaga Bayangan Lvl. 4', nameEn: 'Shadow Outpost Lvl. 4' }
+          ]
+        },
+        {
+          lvl: 3,
+          titleId: '🔹 LEVEL 3 (12 Titik)',
+          titleEn: '🔹 LEVEL 3 (12 Sites)',
+          kinds: [
+            { kind: 'workshop', nameId: 'Bengkel Bayangan Lvl. 3', nameEn: 'Shadow Workshop Lvl. 3' },
+            { kind: 'field', nameId: 'Lapangan Bayangan Lvl. 3', nameEn: 'Shadow Field Lvl. 3' },
+            { kind: 'hidden', nameId: 'Bengkel Tersembunyi Lvl. 3', nameEn: 'Hidden Workshop Lvl. 3' }
+          ]
+        },
+        {
+          lvl: 2,
+          titleId: '🔸 LEVEL 2 (24 Titik)',
+          titleEn: '🔸 LEVEL 2 (24 Sites)',
+          kinds: [
+            { kind: 'armory', nameId: 'Gudang Senjata Bayangan Lvl. 2', nameEn: 'Shadow Armory Lvl. 2' },
+            { kind: 'outpost', nameId: 'Pos Jaga Bayangan Lvl. 2', nameEn: 'Shadow Outpost Lvl. 2' },
+            { kind: 'arena', nameId: 'Arena Latihan Bayangan Lvl. 2', nameEn: 'Shadow Arena Lvl. 2' }
+          ]
+        },
+        {
+          lvl: 1,
+          titleId: '◽ LEVEL 1 (28 Titik)',
+          titleEn: '◽ LEVEL 1 (28 Sites)',
+          kinds: [
+            { kind: 'depot', nameId: 'Depot Bayangan Lvl. 1', nameEn: 'Shadow Depot Lvl. 1' },
+            { kind: 'field', nameId: 'Lapangan Bayangan Lvl. 1', nameEn: 'Shadow Field Lvl. 1' },
+            { kind: 'market', nameId: 'Pasar Bayangan Lvl. 1', nameEn: 'Shadow Market Lvl. 1' },
+            { kind: 'hidden', nameId: 'Bengkel Tersembunyi Lvl. 1', nameEn: 'Hidden Workshop Lvl. 1' }
+          ]
+        }
+      ];
+
+      [shSide, shFloat].forEach((containerEl, idxContainer) => {
+        GROUPS.forEach(grp => {
+          const accItem = document.createElement('div');
+          accItem.className = 'shadow-acc-item';
+
+          const accBtn = document.createElement('button');
+          accBtn.className = 'shadow-acc-btn';
+          const baseLabel = curLang === 'id' ? grp.titleId : grp.titleEn;
+          accBtn.innerHTML = '<span>' + baseLabel + '</span><span class="acc-arrow">▾</span>';
+
+          const accBody = document.createElement('div');
+          accBody.className = 'shadow-acc-body';
+
+          accBtn.onclick = (e) => {
+            e.stopPropagation();
+            const willOpen = !accBody.classList.contains('open');
+            containerEl.querySelectorAll('.shadow-acc-body').forEach(b => b.classList.remove('open'));
+            containerEl.querySelectorAll('.shadow-acc-btn').forEach(b => {
+              b.classList.remove('open');
+              const ar = b.querySelector('.acc-arrow');
+              if (ar) ar.innerText = '▾';
+            });
+            if (willOpen) {
+              accBody.classList.add('open');
+              accBtn.classList.add('open');
+              accBtn.querySelector('.acc-arrow').innerText = '▴';
+            }
+          };
+
+          grp.kinds.forEach(kObj => {
+            const items = SHADOW_BUILDINGS.filter(sb => sb.lvl === grp.lvl && sb.kind === kObj.kind);
+            const kTitle = document.createElement('div');
+            kTitle.className = 'shadow-kind-title';
+            kTitle.innerText = '• ' + (curLang === 'id' ? kObj.nameId : kObj.nameEn) + ' (' + items.length + ')';
+            accBody.appendChild(kTitle);
+
+            const grid = document.createElement('div');
+            grid.className = 'shadow-sub-grid';
+
+            items.forEach((sb, idxItem) => {
+              const btn = document.createElement('button');
+              btn.className = 'shadow-sub-btn';
+              btn.innerText = '📍 #' + (idxItem + 1) + ' (' + sb.x + ',' + sb.y + ')';
+              btn.onclick = () => {
+                jumpToCoord(sb.x, sb.y);
+                if (idxContainer === 0) {
+                  toggleShadowSide(false);
+                  if (window.innerWidth <= 768) sidebar.classList.add('collapsed');
+                } else {
+                  toggleFloatShadow(false);
+                }
+              };
+              grid.appendChild(btn);
+            });
+
+            accBody.appendChild(grid);
+          });
+
+          accItem.appendChild(accBtn);
+          accItem.appendChild(accBody);
+          containerEl.appendChild(accItem);
+        });
+      });
+    }
+
+    function selectTool(toolId) {
+      selectedTool = toolId;
+      hoverTile = null;
+      movingBuilding = null;
+      moveTargetTile = null;
+      document.querySelectorAll('.tool-btn').forEach(el => el.classList.toggle('active', el.dataset.id === toolId));
+      document.querySelectorAll('.dock-btn[data-id]').forEach(el => el.classList.toggle('active', el.dataset.id === toolId));
+      updateCursor();
+      requestDraw();
+    }
+
+    function undoLastBuilding() {
+      if (placedBuildings.length === 0) return;
+      placedBuildings.pop();
+      rebuildSpatialCache();
+      requestDraw();
+    }
+
+    function buildToolUI() {
+      const toolList = document.getElementById('toolList');
+      const quickDock = document.getElementById('quickDock');
+      toolList.innerHTML = '';
+      quickDock.innerHTML = '';
+      const dict = I18N[curLang].tools;
+
+      Object.values(TOOLS).forEach(t => {
+        const info = dict[t.id];
+        const btn = document.createElement('button');
+        let extra = t.isEraser ? ' eraser-btn' : t.isPan ? ' pan-btn' : t.isMove ? ' move-btn' : t.isLabel ? ' label-btn' : '';
+        btn.className = 'tool-btn' + extra + (t.id === selectedTool ? ' active' : '');
+        btn.dataset.id = t.id;
+        btn.innerHTML =
+          '<div class="color-dot" style="background:' + (t.color || 'transparent') + '">' + (t.icon || '') + '</div>' +
+          '<div class="tool-info"><span class="tool-title">' + info.name + '</span><span class="tool-desc">' + info.desc + '</span></div>';
+        btn.onclick = () => {
+          selectTool(t.id);
+          if (window.innerWidth <= 768) sidebar.classList.add('collapsed');
+        };
+        toolList.appendChild(btn);
+
+        const dBtn = document.createElement('button');
+        dBtn.className = 'dock-btn ' + (t.dockClass || '') + (t.id === selectedTool ? ' active' : '');
+        dBtn.dataset.id = t.id;
+        dBtn.innerHTML = '<span class="dock-icon">' + (t.icon || t.dockIcon) + '</span><span>' + info.dock + '</span>';
+        dBtn.onclick = () => selectTool(t.id);
+        quickDock.appendChild(dBtn);
+      });
+
+      const sep = document.createElement('div');
+      sep.className = 'dock-sep';
+      quickDock.appendChild(sep);
+
+      const undoBtn = document.createElement('button');
+      undoBtn.className = 'dock-btn dock-undo';
+      undoBtn.innerHTML = '<span class="dock-icon">↩️</span><span>Undo</span>';
+      undoBtn.onclick = undoLastBuilding;
+      quickDock.appendChild(undoBtn);
+
+      const clearBtn = document.createElement('button');
+      clearBtn.className = 'dock-btn dock-clear';
+      clearBtn.innerHTML = '<span class="dock-icon">🗑️</span><span>Erase All</span>';
+      clearBtn.onclick = clearMap;
+      quickDock.appendChild(clearBtn);
+    }
+
+    function applyLanguage() {
+      const t = I18N[curLang];
+      const nextFlag = curLang === 'id' ? '🌐 EN' : '🌐 ID';
+      document.getElementById('btnLangSide').innerText = nextFlag;
+      document.getElementById('btnLangTop').innerText = nextFlag;
+      document.getElementById('txtTitle').innerText = t.title;
+      document.getElementById('btnClose').innerText = t.close;
+      document.getElementById('btnGo').innerText = t.go;
+      document.getElementById('btnCastle').innerText = t.castle;
+      const drawerOpen = document.getElementById('suakaDrawer').classList.contains('open');
+      document.getElementById('btnSuakaSide').innerText = t.suaka + (drawerOpen ? ' ▴' : ' ▾');
+      const rebelOpen = document.getElementById('rebelDrawer').classList.contains('open');
+      document.getElementById('btnRebelSide').innerText = t.rebel + (rebelOpen ? ' ▴' : ' ▾');
+      const shadowOpen = document.getElementById('shadowDrawer').classList.contains('open');
+      document.getElementById('btnShadowSide').innerText = t.shadow + (shadowOpen ? ' ▴' : ' ▾');
+      document.getElementById('btnFull').innerText = t.full;
+      document.getElementById('sSide1').innerText = t.s1;
+      document.getElementById('sSide2').innerText = t.s2;
+      document.getElementById('sSide3').innerText = t.s3;
+      document.getElementById('sSide4').innerText = t.s4;
+      document.getElementById('sFloat1').innerText = t.s1;
+      document.getElementById('sFloat2').innerText = t.s2;
+      document.getElementById('sFloat3').innerText = t.s3;
+      document.getElementById('sFloat4').innerText = t.s4;
+      document.getElementById('lblZone').innerText = t.zone;
+      document.getElementById('lblCoords').innerText = t.coords;
+      document.getElementById('btnSave').innerText = t.save;
+      document.getElementById('btnLoad').innerText = t.load;
+      document.getElementById('legTitle').innerText = t.legTitle;
+      document.getElementById('leg1').innerText = t.leg1;
+      document.getElementById('leg2').innerText = t.leg2;
+      document.getElementById('leg3').innerText = t.leg3;
+
+      document.getElementById('promoTrack').innerText = curLang === 'id' ? PROMO_CONFIG.textId : PROMO_CONFIG.textEn;
+      document.getElementById('donTitle').innerText = t.donTitle;
+      document.getElementById('donDesc').innerText = t.donDesc;
+      const danaEl = document.getElementById('btnDanaLink');
+      danaEl.innerText = t.donDana;
+      danaEl.href = PROMO_CONFIG.danaLink;
+      const payEl = document.getElementById('btnPaypalLink');
+      payEl.innerText = t.donPaypal;
+      payEl.href = PROMO_CONFIG.paypalLink;
+      const ttEl = document.getElementById('btnTiktokLink');
+      ttEl.innerText = t.donTiktok;
+      ttEl.href = PROMO_CONFIG.tiktokLink;
+      document.getElementById('btnCloseDonate').innerText = t.donClose;
+
+      buildLandmarkMenus();
+      buildToolUI();
+      updateStatsUI();
+      const centerTile = pixelToTile(canvas.width / 2, canvas.height / 2);
+      if (isInsideMap(centerTile.x, centerTile.y)) updateLiveBadge(centerTile.x, centerTile.y);
+      requestDraw();
+    }
+
+    function toggleLang() {
+      curLang = curLang === 'id' ? 'en' : 'id';
+      applyLanguage();
+    }
+
+    function updateCursor() {
+      canvas.style.cursor = (selectedTool === 'pan' || isDragging) ? (isDragging ? 'grabbing' : 'grab') : (selectedTool === 'move' ? 'move' : (selectedTool === 'label' ? 'pointer' : 'crosshair'));
+    }
+
+    document.getElementById('toggleZone').onchange = requestDraw;
+    document.getElementById('toggleCoords').onchange = requestDraw;
+    function rawUnitWorld(gx, gy) {
+      return { x: 1.5 * gx, y: -SQRT3 * (gy + (Math.abs(gx) % 2) * 0.5) };
+    }
+    function tileToUnitWorld(gx, gy) {
+      const r = rawUnitWorld(gx, gy);
+      return { x: (r.x - r.y) * ISO_K, y: (r.x + r.y) * ISO_K };
+    }
+    function tileToWorld(gx, gy) {
+      const u = tileToUnitWorld(gx, gy);
+      return { x: u.x * hexSize, y: u.y * hexSize };
+    }
+    function tileToPixel(gx, gy) {
+      const u = tileToUnitWorld(gx, gy);
+      return { x: u.x * hexSize + offsetX, y: u.y * hexSize + offsetY };
+    }
+    function screenToUnitWorld(px, py) {
+      return { x: (px - offsetX) / hexSize, y: (py - offsetY) / hexSize };
+    }
+    function pixelToTile(px, py) {
+      const u = screenToUnitWorld(px, py);
+      const rx = (u.x + u.y) * ISO_K;
+      const ry = (u.y - u.x) * ISO_K;
+      const gx = Math.round(rx / 1.5);
+      const gy = Math.round(-ry / SQRT3 - (Math.abs(gx) % 2) * 0.5);
+      let best = { x: gx, y: gy }, bestDist = Infinity;
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const cx = gx + dx, cy = gy + dy, p = tileToPixel(cx, cy);
+          const d = (p.x - px) ** 2 + (p.y - py) ** 2;
+          if (d < bestDist) { bestDist = d; best = { x: cx, y: cy }; }
+        }
+      }
+      return best;
+    }
+
+    function clampCameraBounds() {
+      const minSize = getDynamicMinHexSize();
+      if (hexSize <= minSize * 1.15) {
+        const wc = tileToWorld(1200, 1200);
+        const blend = Math.min(1, Math.max(0, (minSize * 1.15 - hexSize) / (minSize * 0.15)));
+        offsetX = offsetX * (1 - blend) + (canvas.width / 2 - wc.x) * blend;
+        offsetY = offsetY * (1 - blend) + (canvas.height / 2 - wc.y) * blend;
+      } else {
+        const wLeft = tileToWorld(MAP_MIN, MAP_MIN), wRight = tileToWorld(MAP_MAX, MAP_MAX);
+        const wTop = tileToWorld(MAP_MIN, MAP_MAX), wBot = tileToWorld(MAP_MAX, MAP_MIN);
+        const mx = canvas.width * 0.5, my = canvas.height * 0.5;
+        offsetX = Math.min(mx - wLeft.x, Math.max(canvas.width - mx - wRight.x, offsetX));
+        offsetY = Math.min(my - wTop.y, Math.max(canvas.height - my - wBot.y, offsetY));
+      }
+    }
+
+    function startInertia() {
+      if (!isInertiaRunning) { isInertiaRunning = true; requestAnimationFrame(stepInertia); }
+    }
+    function stepInertia() {
+      if (!isInertiaRunning || isDragging || isAnimatingCamera) { isInertiaRunning = false; return; }
+      if (Math.hypot(panVelocityX, panVelocityY) < 0.35) {
+        panVelocityX = 0; panVelocityY = 0; isInertiaRunning = false;
+        const ct = pixelToTile(canvas.width / 2, canvas.height / 2);
+        if (isInsideMap(ct.x, ct.y)) updateLiveBadge(ct.x, ct.y);
+        return;
+      }
+      offsetX += panVelocityX; offsetY += panVelocityY;
+      panVelocityX *= 0.90; panVelocityY *= 0.90;
+      clampCameraBounds(); draw();
+      requestAnimationFrame(stepInertia);
+    }
+
+    function startSmoothZoom(factor, screenX, screenY) {
+      isInertiaRunning = false; panVelocityX = 0; panVelocityY = 0;
+      const minSize = getDynamicMinHexSize();
+      if (!isAnimatingCamera) targetHexSize = hexSize;
+      zoomAnchorScreen = { x: screenX, y: screenY };
+      zoomAnchorUnitWorld = screenToUnitWorld(screenX, screenY);
+      targetHexSize = Math.min(MAX_HEX_SIZE, Math.max(minSize, targetHexSize * factor));
+      if (!isAnimatingCamera) { isAnimatingCamera = true; requestAnimationFrame(animateCamera); }
+    }
+    function smoothZoomAtCenter(factor) { startSmoothZoom(factor, canvas.width / 2, canvas.height / 2); }
+
+    function animateCamera() {
+      if (!isAnimatingCamera) return;
+      const diff = targetHexSize - hexSize;
+      if (Math.abs(diff) < targetHexSize * 0.002) {
+        hexSize = targetHexSize;
+        offsetX = zoomAnchorScreen.x - zoomAnchorUnitWorld.x * hexSize;
+        offsetY = zoomAnchorScreen.y - zoomAnchorUnitWorld.y * hexSize;
+        clampCameraBounds(); isAnimatingCamera = false;
+        if (lastPointerScreen) {
+          hoverTile = pixelToTile(lastPointerScreen.x, lastPointerScreen.y);
+          if (isInsideMap(hoverTile.x, hoverTile.y)) updateLiveBadge(hoverTile.x, hoverTile.y);
+        }
+        draw(); return;
+      }
+      hexSize += diff * 0.28;
+      offsetX = zoomAnchorScreen.x - zoomAnchorUnitWorld.x * hexSize;
+      offsetY = zoomAnchorScreen.y - zoomAnchorUnitWorld.y * hexSize;
+      clampCameraBounds(); draw();
+      requestAnimationFrame(animateCamera);
+    }
+
+    let lastPointerScreen = null, drawQueued = false;
+    function requestDraw() {
+      if (isAnimatingCamera || isInertiaRunning || drawQueued) return;
+      drawQueued = true;
+      requestAnimationFrame(() => { drawQueued = false; draw(); });
+    }
+
+    function isInsideMap(x, y) { return x >= MAP_MIN && x <= MAP_MAX && y >= MAP_MIN && y <= MAP_MAX; }
+    function key(x, y) { return x + ',' + y; }
+
+    function getFootprintTiles(cx, cy, radius) {
+      if (radius === 0) return [{ x: cx, y: cy }];
+      const q0 = cx, r0 = cy - (cx - (cx & 1)) / 2, tiles = [];
+      for (let dq = -radius; dq <= radius; dq++) {
+        for (let dr = Math.max(-radius, -dq - radius); dr <= Math.min(radius, -dq + radius); dr++) {
+          const q = q0 + dq, r = r0 + dr;
+          tiles.push({ x: q, y: r + (q - (q & 1)) / 2 });
+        }
+      }
+      return tiles;
+    }
+
+    function getShadowCoreRadius(lvl) {
+      return lvl === 4 ? 4 : lvl === 3 ? 3 : lvl === 2 ? 2 : 1;
+    }
+
+    const TURRET_TILES_SET = new Set();
+    GUARD_TOWERS.forEach(tw => getFootprintTiles(tw.x, tw.y, 1).forEach(t => TURRET_TILES_SET.add(key(t.x, t.y))));
+    const SANCTUARY_FORBIDDEN_SET = new Set(), SANCTUARY_CORE_SET = new Set();
+    SANCTUARIES.forEach(s => {
+      getFootprintTiles(s.x, s.y, 6).forEach(t => SANCTUARY_CORE_SET.add(key(t.x, t.y)));
+      getFootprintTiles(s.x, s.y, 7).forEach(t => SANCTUARY_FORBIDDEN_SET.add(key(t.x, t.y)));
+    });
+    const REBEL_FORBIDDEN_SET = new Set(), REBEL_CORE_SET = new Set();
+    REBEL_CITIES.forEach(rc => {
+      getFootprintTiles(rc.x, rc.y, 5).forEach(t => REBEL_CORE_SET.add(key(t.x, t.y)));
+      getFootprintTiles(rc.x, rc.y, 6).forEach(t => REBEL_FORBIDDEN_SET.add(key(t.x, t.y)));
+    });
+    const SHADOW_FORBIDDEN_SET = new Set(), SHADOW_CORE_SET = new Set();
+    SHADOW_BUILDINGS.forEach(sb => {
+      const coreR = getShadowCoreRadius(sb.lvl);
+      getFootprintTiles(sb.x, sb.y, coreR).forEach(t => SHADOW_CORE_SET.add(key(t.x, t.y)));
+      getFootprintTiles(sb.x, sb.y, coreR + 1).forEach(t => SHADOW_FORBIDDEN_SET.add(key(t.x, t.y)));
+    });
+
+    function isInsideCentralComplex(x, y) {
+      return x >= COMPLEX_BOUNDS.minX && x <= COMPLEX_BOUNDS.maxX && y >= COMPLEX_BOUNDS.minY && y <= COMPLEX_BOUNDS.maxY;
+    }
+    function getSanctuaryAt(x, y) { return SANCTUARIES.find(s => getFootprintTiles(s.x, s.y, 7).some(t => t.x === x && t.y === y)); }
+    function getRebelCityAt(x, y) { return REBEL_CITIES.find(rc => getFootprintTiles(rc.x, rc.y, 6).some(t => t.x === x && t.y === y)); }
+    function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => getFootprintTiles(sb.x, sb.y, getShadowCoreRadius(sb.lvl) + 1).some(t => t.x === x && t.y === y)); }
+    function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
+
+    function getZoneTiles(cx, cy, zoneType) {
+      if (!zoneType) return [];
+      const tiles = [], halfVert = zoneType === 'watchpost' ? 5 : 11, halfHoriz = zoneType === 'watchpost' ? 4 : 10;
+      const cu = rawUnitWorld(cx, cy), maxV = halfVert * 2, scan = halfHoriz + halfVert + 2;
+      for (let dx = -scan; dx <= scan; dx++) {
+        for (let dy = -scan; dy <= scan; dy++) {
+          const tx = cx + dx, ty = cy + dy;
+          if (!isInsideMap(tx, ty)) continue;
+          const u = rawUnitWorld(tx, ty);
+          if (Math.abs(Math.round((u.x - cu.x) / 1.5)) <= halfHoriz && Math.abs(Math.round((u.y - cu.y) / (SQRT3 / 2))) <= maxV) {
+            tiles.push({ x: tx, y: ty });
+          }
+        }
+      }
+      return tiles;
+    }
+
+    function isBuildingBlocked(tilesToCheck) {
+      for (let i = 0; i < tilesToCheck.length; i++) {
+        const t = tilesToCheck[i], k = key(t.x, t.y);
+        if (!isInsideMap(t.x, t.y) || isInsideCentralComplex(t.x, t.y) || TURRET_TILES_SET.has(k) || SANCTUARY_FORBIDDEN_SET.has(k) || REBEL_FORBIDDEN_SET.has(k) || SHADOW_FORBIDDEN_SET.has(k) || occupiedMap.has(k)) return true;
+      }
+      return false;
+    }
+    function getBuildingAt(x, y) { return occupiedMap.get(key(x, y)) || null; }
+
+    function addHexSubpath(px, py, r) {
+      for (let i = 0; i < 6; i++) {
+        const vx = (COS_A[i] - SIN_A[i]) * ISO_K * r;
+        const vy = (COS_A[i] + SIN_A[i]) * ISO_K * r;
+        if (i === 0) ctx.moveTo(px + vx, py + vy);
+        else ctx.lineTo(px + vx, py + vy);
+      }
+      ctx.closePath();
+    }
+
+    function drawHexAtPixel(px, py, fillStyle, strokeStyle, lineWidth = 1) {
+      if (hexSize < 3.5) {
+        if (fillStyle) { ctx.fillStyle = fillStyle; const sz = Math.max(2.5, hexSize * 1.6); ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz); }
+        return;
+      }
+      ctx.beginPath(); addHexSubpath(px, py, hexSize);
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle && hexSize >= 5) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth; ctx.stroke(); }
+    }
+    function drawZoneOutline(zoneTileList, zoneTileSet, borderColor) {
+      if (hexSize < 4.5 || zoneTileList.length === 0) return;
+      const evenN = [{ dx: 1, dy: 0, v1: 5, v2: 0 }, { dx: 1, dy: -1, v1: 0, v2: 1 }, { dx: 0, dy: -1, v1: 1, v2: 2 }, { dx: -1, dy: -1, v1: 2, v2: 3 }, { dx: -1, dy: 0, v1: 3, v2: 4 }, { dx: 0, dy: 1, v1: 4, v2: 5 }];
+      const oddN = [{ dx: 1, dy: 1, v1: 5, v2: 0 }, { dx: 1, dy: 0, v1: 0, v2: 1 }, { dx: 0, dy: -1, v1: 1, v2: 2 }, { dx: -1, dy: 0, v1: 2, v2: 3 }, { dx: -1, dy: 1, v1: 3, v2: 4 }, { dx: 0, dy: 1, v1: 4, v2: 5 }];
+      ctx.strokeStyle = borderColor; ctx.lineWidth = Math.max(2, hexSize * 0.13); ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let idx = 0; idx < zoneTileList.length; idx++) {
+        const t = zoneTileList[idx], p = tileToPixel(t.x, t.y);
+        if (p.x < -hexSize * 2 || p.x > canvas.width + hexSize * 2 || p.y < -hexSize * 2 || p.y > canvas.height + hexSize * 2) continue;
+        const dirs = (Math.abs(t.x) % 2 === 1) ? oddN : evenN;
+        for (let i = 0; i < 6; i++) {
+          const d = dirs[i];
+          if (!zoneTileSet.has(key(t.x + d.dx, t.y + d.dy))) {
+            const vx1 = (COS_A[d.v1] - SIN_A[d.v1]) * ISO_K * hexSize;
+            const vy1 = (COS_A[d.v1] + SIN_A[d.v1]) * ISO_K * hexSize;
+            const vx2 = (COS_A[d.v2] - SIN_A[d.v2]) * ISO_K * hexSize;
+            const vy2 = (COS_A[d.v2] + SIN_A[d.v2]) * ISO_K * hexSize;
+            ctx.moveTo(p.x + vx1, p.y + vy1);
+            ctx.lineTo(p.x + vx2, p.y + vy2);
+          }
+        }
+      }
+      ctx.stroke();
+    }
+
+    function drawCenterBuildingText(px, py, text, sizeRadius, isCustomName) {
+      const maxWidth = sizeRadius === 0 ? hexSize * 1.7 : sizeRadius === 1 ? hexSize * 3.6 : hexSize * 5.6;
+      let fontSize = Math.max(9, hexSize * (isCustomName ? (sizeRadius >= 1 ? 0.78 : 0.62) : 0.52));
+      ctx.font = 'bold ' + fontSize + 'px sans-serif';
+      const measured = ctx.measureText(text).width;
+      if (measured > maxWidth && measured > 0) {
+        fontSize = Math.max(8, fontSize * (maxWidth / measured));
+        ctx.font = 'bold ' + fontSize + 'px sans-serif';
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(2.5, fontSize * 0.22);
+      ctx.strokeStyle = 'rgba(15,23,42,0.92)';
+      ctx.strokeText(text, px, py);
+      ctx.fillStyle = isCustomName ? '#fef08a' : '#ffffff';
+      ctx.fillText(text, px, py);
+    }
+
+    function draw() {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const showZone = document.getElementById('toggleZone').checked;
+      const showCoords = document.getElementById('toggleCoords').checked;
+      const isStrategicZoom = hexSize < 4.5;
+      strategicLegend.classList.toggle('visible', isStrategicZoom);
+
+      [{ min: 1, max: 2400, fill: '#b9cbb9' }, { min: 400, max: 2000, fill: '#6f967c' }, { min: 850, max: 1550, fill: '#416d52' }].forEach(z => {
+        const tl = tileToPixel(z.min, z.max), tr = tileToPixel(z.max, z.max), br = tileToPixel(z.max, z.min), bl = tileToPixel(z.min, z.min);
+        ctx.beginPath(); ctx.moveTo(tl.x, tl.y); ctx.lineTo(tr.x, tr.y); ctx.lineTo(br.x, br.y); ctx.lineTo(bl.x, bl.y); ctx.closePath();
+        if (hexSize < 5) { ctx.fillStyle = z.fill; ctx.fill(); }
+        else if (z.min > 1) { ctx.fillStyle = 'rgba(20,35,30,0.25)'; ctx.fill(); }
+        ctx.strokeStyle = z.min === 1 ? '#38bdf8' : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = z.min === 1 ? 2.5 : 1; ctx.stroke();
+      });
+
+      const corners = [pixelToTile(0, 0), pixelToTile(canvas.width, 0), pixelToTile(0, canvas.height), pixelToTile(canvas.width, canvas.height)];
+      let minX = MAP_MAX, maxX = MAP_MIN, minY = MAP_MAX, maxY = MAP_MIN;
+      for (let i = 0; i < 4; i++) {
+        minX = Math.min(minX, corners[i].x - 3); maxX = Math.max(maxX, corners[i].x + 3);
+        minY = Math.min(minY, corners[i].y - 3); maxY = Math.max(maxY, corners[i].y + 3);
+      }
+      minX = Math.max(MAP_MIN, minX); maxX = Math.min(MAP_MAX, maxX);
+      minY = Math.max(MAP_MIN, minY); maxY = Math.min(MAP_MAX, maxY);
+
+      if (hexSize >= 6.5) {
+        ctx.beginPath();
+        const edgeTiles = [];
+        for (let x = minX; x <= maxX; x++) {
+          const rx = 1.5 * x;
+          const rowShift = (Math.abs(x) % 2) * 0.5;
+          for (let y = minY; y <= maxY; y++) {
+            const ry = -SQRT3 * (y + rowShift);
+            const ux = (rx - ry) * ISO_K * hexSize + offsetX;
+            const uy = (rx + ry) * ISO_K * hexSize + offsetY;
+            if (ux < -hexSize * 2 || ux > canvas.width + hexSize * 2 || uy < -hexSize * 2 || uy > canvas.height + hexSize * 2) continue;
+            if (x === MAP_MIN || x === MAP_MAX || y === MAP_MIN || y === MAP_MAX) edgeTiles.push({ x: ux, y: uy });
+            else addHexSubpath(ux, uy, hexSize);
+          }
+        }
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+        if (edgeTiles.length > 0) {
+          ctx.beginPath();
+          for (let i = 0; i < edgeTiles.length; i++) addHexSubpath(edgeTiles[i].x, edgeTiles[i].y, hexSize);
+          ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.fill();
+          ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+      }
+
+      const castlePix = tileToPixel(CASTLE_CENTER.x, CASTLE_CENTER.y);
+      if (!isStrategicZoom) {
+        if (castlePix.x > -hexSize * 15 && castlePix.x < canvas.width + hexSize * 15 && castlePix.y > -hexSize * 15 && castlePix.y < canvas.height + hexSize * 15) {
+          ctx.beginPath();
+          for (let cx = COMPLEX_BOUNDS.minX; cx <= COMPLEX_BOUNDS.maxX; cx++) {
+            for (let cy = COMPLEX_BOUNDS.minY; cy <= COMPLEX_BOUNDS.maxY; cy++) {
+              if (cx !== COMPLEX_BOUNDS.minX && cx !== COMPLEX_BOUNDS.maxX && cy !== COMPLEX_BOUNDS.minY && cy !== COMPLEX_BOUNDS.maxY) {
+                const p = tileToPixel(cx, cy); addHexSubpath(p.x, p.y, hexSize);
+              }
+            }
+          }
+          ctx.fillStyle = 'rgba(245,158,11,0.18)'; ctx.fill(); ctx.strokeStyle = 'rgba(245,158,11,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+
+          ctx.beginPath();
+          for (let cx = COMPLEX_BOUNDS.minX; cx <= COMPLEX_BOUNDS.maxX; cx++) {
+            for (let cy = COMPLEX_BOUNDS.minY; cy <= COMPLEX_BOUNDS.maxY; cy++) {
+              if (cx === COMPLEX_BOUNDS.minX || cx === COMPLEX_BOUNDS.maxX || cy === COMPLEX_BOUNDS.minY || cy === COMPLEX_BOUNDS.maxY) {
+                const p = tileToPixel(cx, cy); addHexSubpath(p.x, p.y, hexSize);
+              }
+            }
+          }
+          ctx.fillStyle = 'rgba(239,68,68,0.28)'; ctx.fill(); ctx.strokeStyle = 'rgba(239,68,68,0.65)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+          ctx.beginPath();
+          getFootprintTiles(CASTLE_CENTER.x, CASTLE_CENTER.y, 4).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = '#d97706'; ctx.fill(); ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.5; ctx.stroke();
+
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(10, hexSize * 0.72) + 'px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(I18N[curLang].castleTxt, castlePix.x, castlePix.y);
+
+          GUARD_TOWERS.forEach(tw => {
+            ctx.beginPath();
+            getFootprintTiles(tw.x, tw.y, 1).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+            ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.5; ctx.stroke();
+            const cTw = tileToPixel(tw.x, tw.y);
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(9, hexSize * 0.55) + 'px sans-serif';
+            ctx.fillText(tw.name, cTw.x, cTw.y);
+          });
+        }
+      } else {
+        ctx.fillStyle = '#9d174d'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(castlePix.x, castlePix.y, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🏰', castlePix.x, castlePix.y);
+      }
+
+      SANCTUARIES.forEach(s => {
+        const cp = tileToPixel(s.x, s.y);
+        if (cp.x < -hexSize * 12 || cp.x > canvas.width + hexSize * 12 || cp.y < -hexSize * 12 || cp.y > canvas.height + hexSize * 12) return;
+        if (!isStrategicZoom) {
+          ctx.beginPath();
+          getFootprintTiles(s.x, s.y, 7).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = 'rgba(225,29,72,0.25)'; ctx.fill(); ctx.strokeStyle = 'rgba(244,63,94,0.7)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+          ctx.beginPath();
+          getFootprintTiles(s.x, s.y, 6).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = '#7e22ce'; ctx.fill(); ctx.strokeStyle = '#f3e8ff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(10, hexSize * 0.65) + 'px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(curLang === 'id' ? s.labelId : s.labelEn, cp.x, cp.y);
+        } else {
+          ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(s.id.replace('SK', ''), cp.x, cp.y);
+        }
+      });
+
+      REBEL_CITIES.forEach(rc => {
+        const cp = tileToPixel(rc.x, rc.y);
+        if (cp.x < -hexSize * 12 || cp.x > canvas.width + hexSize * 12 || cp.y < -hexSize * 12 || cp.y > canvas.height + hexSize * 12) return;
+        if (!isStrategicZoom) {
+          ctx.beginPath();
+          getFootprintTiles(rc.x, rc.y, 6).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = 'rgba(225,29,72,0.25)'; ctx.fill(); ctx.strokeStyle = 'rgba(244,63,94,0.7)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+          ctx.beginPath();
+          getFootprintTiles(rc.x, rc.y, 5).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = '#b91c1c'; ctx.fill(); ctx.strokeStyle = '#fef2f2'; ctx.lineWidth = 1.5; ctx.stroke();
+
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(10, hexSize * 0.65) + 'px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(curLang === 'id' ? rc.labelId : rc.labelEn, cp.x, cp.y);
+        } else {
+          ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(rc.id.replace('KP', ''), cp.x, cp.y);
+        }
+      });
+
+      SHADOW_BUILDINGS.forEach(sb => {
+        const cp = tileToPixel(sb.x, sb.y);
+        if (cp.x < -hexSize * 10 || cp.x > canvas.width + hexSize * 10 || cp.y < -hexSize * 10 || cp.y > canvas.height + hexSize * 10) return;
+        const coreR = getShadowCoreRadius(sb.lvl);
+        const coreColor = sb.lvl === 4 ? '#0891b2' : sb.lvl === 3 ? '#0d9488' : sb.lvl === 2 ? '#2563eb' : '#4f46e5';
+        if (!isStrategicZoom) {
+          ctx.beginPath();
+          getFootprintTiles(sb.x, sb.y, coreR + 1).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = 'rgba(225,29,72,0.22)'; ctx.fill(); ctx.strokeStyle = 'rgba(244,63,94,0.65)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+          ctx.beginPath();
+          getFootprintTiles(sb.x, sb.y, coreR).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
+          ctx.fillStyle = coreColor; ctx.fill(); ctx.strokeStyle = '#cffafe'; ctx.lineWidth = 1.5; ctx.stroke();
+
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(9, hexSize * 0.56) + 'px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(curLang === 'id' ? sb.labelId : sb.labelEn, cp.x, cp.y);
+        } else {
+          ctx.fillStyle = coreColor; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+          const dotR = sb.lvl === 4 ? 7 : sb.lvl === 3 ? 6 : sb.lvl === 2 ? 5 : 4.2;
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, dotR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 6.5px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('L' + sb.lvl, cp.x, cp.y);
+        }
+      });
+
+      if (showZone) {
+        [
+          { list: cachedWpZoneList, set: cachedWpZoneSet, fill: TOOLS.watchpost.zoneColor, line: '#38bdf8' },
+          { list: cachedMbZoneList, set: cachedMbZoneSet, fill: TOOLS.seat.zoneColor, line: '#facc15' }
+        ].forEach(z => {
+          if (z.list.length > 0) {
+            ctx.beginPath();
+            for (let i = 0; i < z.list.length; i++) {
+              const t = z.list[i];
+              if (t.x >= minX && t.x <= maxX && t.y >= minY && t.y <= maxY) {
+                const p = tileToPixel(t.x, t.y);
+                if (hexSize < 3.5) { const sz = Math.max(2.5, hexSize * 1.6); ctx.rect(p.x - sz / 2, p.y - sz / 2, sz, sz); }
+                else addHexSubpath(p.x, p.y, hexSize);
+              }
+            }
+            ctx.fillStyle = z.fill; ctx.fill();
+            drawZoneOutline(z.list, z.set, z.line);
+          }
+        });
+      }
+
+      if (showCoords && hexSize >= 24) {
+        ctx.fillStyle = 'rgba(203,213,225,0.6)'; ctx.font = '8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let x = minX; x <= maxX; x++) {
+          for (let y = minY; y <= maxY; y++) {
+            const p = tileToPixel(x, y);
+            if (p.x >= 0 && p.x <= canvas.width && p.y >= 0 && p.y <= canvas.height) ctx.fillText(x + ',' + y, p.x, p.y);
+          }
+        }
+      }
+
+      for (let idx = 0; idx < placedBuildings.length; idx++) {
+        const b = placedBuildings[idx];
+        const isBeingMoved = (b === movingBuilding);
+        const drawX = isBeingMoved && moveTargetTile ? moveTargetTile.x : b.x;
+        const drawY = isBeingMoved && moveTargetTile ? moveTargetTile.y : b.y;
+        const center = tileToPixel(drawX, drawY);
+        if (center.x < -hexSize * 4 || center.x > canvas.width + hexSize * 4 || center.y < -hexSize * 4 || center.y > canvas.height + hexSize * 4) continue;
+        const def = TOOLS[b.type], fp = getFootprintTiles(drawX, drawY, def.sizeRadius);
+
+        if (!isStrategicZoom) {
+          if (isBeingMoved) {
+            const blocked = isBuildingBlocked(fp);
+            if (showZone && def.zoneType && !blocked) {
+              const pSet = new Set(), pList = getZoneTiles(drawX, drawY, def.zoneType);
+              ctx.beginPath();
+              for (let i = 0; i < pList.length; i++) {
+                pSet.add(key(pList[i].x, pList[i].y));
+                const p = tileToPixel(pList[i].x, pList[i].y); addHexSubpath(p.x, p.y, hexSize);
+              }
+              ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fill();
+              drawZoneOutline(pList, pSet, '#7dd3fc');
+            }
+            ctx.beginPath();
+            for (let i = 0; i < fp.length; i++) { const p = tileToPixel(fp[i].x, fp[i].y); addHexSubpath(p.x, p.y, hexSize); }
+            ctx.fillStyle = blocked ? 'rgba(239,68,68,0.75)' : def.color; ctx.fill();
+            ctx.strokeStyle = blocked ? '#ffffff' : '#67e8f9'; ctx.lineWidth = 2.5; ctx.stroke();
+          } else {
+            ctx.beginPath();
+            for (let i = 0; i < fp.length; i++) { const p = tileToPixel(fp[i].x, fp[i].y); addHexSubpath(p.x, p.y, hexSize); }
+            ctx.fillStyle = def.color; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+
+          const hasCustom = Boolean(b.label && b.label.length > 0);
+          const txt = hasCustom ? b.label : def.short;
+          if (txt) drawCenterBuildingText(center.x, center.y, txt, def.sizeRadius, hasCustom);
+        } else {
+          ctx.fillStyle = def.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(center.x, center.y, b.type === 'barrier' ? 3 : 5, 0, Math.PI * 2); ctx.fill();
+          if (b.type !== 'barrier') ctx.stroke();
+        }
+      }
+
+      if (hoverTile && isInsideMap(hoverTile.x, hoverTile.y) && !isDragging && hexSize >= 5) {
+        const curTool = TOOLS[selectedTool];
+        if (curTool.isPan) {
+          const p = tileToPixel(hoverTile.x, hoverTile.y);
+          drawHexAtPixel(p.x, p.y, 'rgba(34,197,94,0.25)', '#22c55e', 1.5);
+        } else if (curTool.isMove || curTool.isLabel || curTool.isEraser) {
+          const tb = getBuildingAt(hoverTile.x, hoverTile.y);
+          const fill = curTool.isMove ? 'rgba(6,182,212,0.5)' : curTool.isLabel ? 'rgba(245,158,11,0.5)' : 'rgba(239,68,68,0.6)';
+          const stroke = curTool.isMove ? '#67e8f9' : curTool.isLabel ? '#fef08a' : '#ffffff';
+          if (tb) {
+            getFootprintTiles(tb.x, tb.y, TOOLS[tb.type].sizeRadius).forEach(t => {
+              const p = tileToPixel(t.x, t.y); drawHexAtPixel(p.x, p.y, fill, stroke, 2);
+            });
+          } else {
+            const p = tileToPixel(hoverTile.x, hoverTile.y);
+            drawHexAtPixel(p.x, p.y, 'rgba(148,163,184,0.18)', '#94a3b8', 1.2);
+          }
+        } else {
+          const prevFp = getFootprintTiles(hoverTile.x, hoverTile.y, curTool.sizeRadius);
+          const blocked = isBuildingBlocked(prevFp);
+          if (showZone && curTool.zoneType && !blocked) {
+            const pSet = new Set(), pList = getZoneTiles(hoverTile.x, hoverTile.y, curTool.zoneType);
+            ctx.beginPath();
+            for (let i = 0; i < pList.length; i++) {
+              pSet.add(key(pList[i].x, pList[i].y));
+              const p = tileToPixel(pList[i].x, pList[i].y); addHexSubpath(p.x, p.y, hexSize);
+            }
+            ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.fill();
+            drawZoneOutline(pList, pSet, '#7dd3fc');
+          }
+          ctx.beginPath();
+          for (let i = 0; i < prevFp.length; i++) {
+            if (isInsideMap(prevFp[i].x, prevFp[i].y)) { const p = tileToPixel(prevFp[i].x, prevFp[i].y); addHexSubpath(p.x, p.y, hexSize); }
+          }
+          ctx.fillStyle = blocked ? 'rgba(239,68,68,0.65)' : 'rgba(255,255,255,0.35)'; ctx.fill();
+          ctx.strokeStyle = blocked ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+        }
+      }
+    }
+
+    function resizeCanvas() {
+      canvas.width = container.clientWidth; canvas.height = container.clientHeight;
+      if (offsetX === 0 && offsetY === 0) jumpToCoord(1200, 1200);
+      else if (hexSize < getDynamicMinHexSize()) fitWholeMap();
+      else { clampCameraBounds(); requestDraw(); }
+    }
+
+    function jumpToCoord(gx, gy) {
+      isAnimatingCamera = false; isInertiaRunning = false; panVelocityX = 0; panVelocityY = 0;
+      const cx = Math.max(MAP_MIN, Math.min(MAP_MAX, Math.round(gx))), cy = Math.max(MAP_MIN, Math.min(MAP_MAX, Math.round(gy)));
+      if (hexSize < 14) hexSize = 22;
+      targetHexSize = hexSize;
+      const w = tileToWorld(cx, cy);
+      offsetX = canvas.width / 2 - w.x; offsetY = canvas.height / 2 - w.y;
+      document.getElementById('jumpX').value = cx; document.getElementById('jumpY').value = cy;
+      updateLiveBadge(cx, cy); requestDraw();
+    }
+
+    function updateLiveBadge(x, y) {
+      const t = I18N[curLang], tower = getTurretAt(x, y), sanc = getSanctuaryAt(x, y), rebel = getRebelCityAt(x, y), sh = getShadowAt(x, y), b = getBuildingAt(x, y);
+      let msg = '📍 X: ' + x + ', Y: ' + y + ' (' + t.residential + ')';
+      if (x === CASTLE_CENTER.x && y === CASTLE_CENTER.y) msg = '🏰 X: ' + x + ', Y: ' + y + ' (' + t.centerCastle + ')';
+      else if (tower) msg = '🗼 X: ' + x + ', Y: ' + y + ' (' + (curLang === 'id' ? tower.id : tower.en) + ' - 7 Tiles)';
+      else if (isInsideCentralComplex(x, y)) msg = '🚫 X: ' + x + ', Y: ' + y + ' (' + t.complex + ')';
+      else if (sanc) {
+        const sName = curLang === 'id' ? sanc.labelId : sanc.labelEn;
+        msg = SANCTUARY_CORE_SET.has(key(x, y)) ? '😈 X: ' + x + ', Y: ' + y + ' (' + sName + ')' : '🚫 X: ' + x + ', Y: ' + y + ' (' + t.forbidden + ' ' + sName + ')';
+      } else if (rebel) {
+        const rName = curLang === 'id' ? rebel.labelId : rebel.labelEn;
+        msg = REBEL_CORE_SET.has(key(x, y)) ? '⚔️ X: ' + x + ', Y: ' + y + ' (' + rName + ')' : '🚫 X: ' + x + ', Y: ' + y + ' (' + t.forbidden + ' ' + rName + ')';
+      } else if (sh) {
+        const shName = curLang === 'id' ? sh.labelId : sh.labelEn;
+        msg = SHADOW_CORE_SET.has(key(x, y)) ? '🛰️ X: ' + x + ', Y: ' + y + ' (' + shName + ')' : '🚫 X: ' + x + ', Y: ' + y + ' (' + t.forbidden + ' ' + shName + ')';
+      } else if (b && b.label) msg = '🏷️ X: ' + x + ', Y: ' + y + ' [' + b.label + ']';
+      document.getElementById('liveCoord').innerText = msg;
+    }
+
+    function fitWholeMap() {
+      isAnimatingCamera = false; isInertiaRunning = false; panVelocityX = 0; panVelocityY = 0;
+      hexSize = getDynamicMinHexSize(); targetHexSize = hexSize;
+      const wc = tileToWorld(1200, 1200);
+      offsetX = canvas.width / 2 - wc.x; offsetY = canvas.height / 2 - wc.y;
+      document.getElementById('liveCoord').innerText = I18N[curLang].fullBadge;
+      requestDraw();
+    }
+
+    function jumpToInput() {
+      jumpToCoord(parseInt(document.getElementById('jumpX').value, 10) || 1200, parseInt(document.getElementById('jumpY').value, 10) || 1200);
+    }
+
+    function beginPinchSession(rect) {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return;
+      const midX = (pts[0].x + pts[1].x) / 2 - rect.left, midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+      pinchState = { startDist: Math.max(10, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)), startHexSize: hexSize, anchorUnitWorld: screenToUnitWorld(midX, midY) };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      toggleFloatSuaka(false);
+      toggleFloatRebel(false);
+      toggleFloatShadow(false);
+      isAnimatingCamera = false; isInertiaRunning = false; panVelocityX = 0; panVelocityY = 0;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+
+      if (activePointers.size === 1) {
+        if (e.button === 2) return;
+        isDragging = true; dragMoved = false; pinchState = null;
+        pointerDownPos = { x: e.clientX, y: e.clientY }; lastPanPos = { x: e.clientX, y: e.clientY };
+        lastMoveTime = performance.now();
+        if (e.pointerType !== 'mouse') hoverTile = null;
+
+        if (selectedTool === 'move' && hexSize >= 5) {
+          const ct = pixelToTile(mx, my);
+          const target = getBuildingAt(ct.x, ct.y);
+          if (target) {
+            movingBuilding = target;
+            moveOriginPos = { x: target.x, y: target.y };
+            moveTargetTile = { x: target.x, y: target.y };
+            rebuildSpatialCache();
+            requestDraw();
+            return;
+          }
+        }
+        updateCursor();
+      } else if (activePointers.size === 2) {
+        if (movingBuilding) {
+          movingBuilding = null;
+          moveTargetTile = null;
+          rebuildSpatialCache();
+        }
+        isDragging = true; dragMoved = true; hoverTile = null;
+        beginPinchSession(rect);
+      }
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      lastPointerScreen = { x: mx, y: my };
+      const minSize = getDynamicMinHexSize();
+
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (movingBuilding && activePointers.size === 1) {
+        dragMoved = true;
+        const nextTile = pixelToTile(mx, my);
+        if (isInsideMap(nextTile.x, nextTile.y)) {
+          moveTargetTile = nextTile;
+          updateLiveBadge(nextTile.x, nextTile.y);
+          requestDraw();
+        }
+        return;
+      }
+
+      if (activePointers.size === 2 && pinchState) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.max(10, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y));
+        const midX = (pts[0].x + pts[1].x) / 2 - rect.left, midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+        hexSize = Math.min(MAX_HEX_SIZE, Math.max(minSize, pinchState.startHexSize * (dist / pinchState.startDist)));
+        targetHexSize = hexSize;
+        offsetX = midX - pinchState.anchorUnitWorld.x * hexSize;
+        offsetY = midY - pinchState.anchorUnitWorld.y * hexSize;
+        clampCameraBounds(); requestDraw(); return;
+      }
+
+      if (isDragging && activePointers.size === 1) {
+        const dx = e.clientX - lastPanPos.x, dy = e.clientY - lastPanPos.y;
+        if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 5) {
+          dragMoved = true;
+          offsetX += dx; offsetY += dy;
+          clampCameraBounds();
+          const now = performance.now(), dt = Math.max(8, now - lastMoveTime);
+          panVelocityX = panVelocityX * 0.4 + ((dx / dt) * 16) * 0.6;
+          panVelocityY = panVelocityY * 0.4 + ((dy / dt) * 16) * 0.6;
+          lastMoveTime = now;
+          requestDraw();
+        }
+        lastPanPos = { x: e.clientX, y: e.clientY };
+        return;
+      }
+
+      if (e.pointerType === 'mouse') {
+        const nextTile = pixelToTile(mx, my);
+        if (!hoverTile || hoverTile.x !== nextTile.x || hoverTile.y !== nextTile.y) {
+          hoverTile = nextTile;
+          if (isInsideMap(hoverTile.x, hoverTile.y)) updateLiveBadge(hoverTile.x, hoverTile.y);
+          else document.getElementById('liveCoord').innerText = '📍 ' + I18N[curLang].outside;
+          requestDraw();
+        }
+      }
+    });
+
+    function handlePointerEnd(e) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+
+      if (movingBuilding) {
+        const def = TOOLS[movingBuilding.type];
+        if (moveTargetTile && !isBuildingBlocked(getFootprintTiles(moveTargetTile.x, moveTargetTile.y, def.sizeRadius))) {
+          movingBuilding.x = moveTargetTile.x;
+          movingBuilding.y = moveTargetTile.y;
+        } else if (moveOriginPos) {
+          movingBuilding.x = moveOriginPos.x;
+          movingBuilding.y = moveOriginPos.y;
+        }
+        const finalX = movingBuilding.x, finalY = movingBuilding.y;
+        movingBuilding = null;
+        moveOriginPos = null;
+        moveTargetTile = null;
+        isDragging = false;
+        activePointers.delete(e.pointerId);
+        rebuildSpatialCache();
+        updateLiveBadge(finalX, finalY);
+        requestDraw();
+        return;
+      }
+
+      if (activePointers.size === 1 && isDragging && !dragMoved && e.button !== 2) {
+        const ct = pixelToTile(mx, my);
+        if (isInsideMap(ct.x, ct.y)) {
+          if (hexSize < 5) jumpToCoord(ct.x, ct.y);
+          else {
+            const tool = TOOLS[selectedTool];
+            if (tool.isLabel) editBuildingLabelAt(ct.x, ct.y);
+            else if (tool.isEraser) removeBuildingAt(ct.x, ct.y);
+            else if (!tool.isPan && !tool.isMove) placeOrToggleBuilding(ct.x, ct.y);
+          }
+          updateLiveBadge(ct.x, ct.y);
+        }
+      }
+
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        pinchState = null;
+        const rem = Array.from(activePointers.values())[0];
+        lastPanPos = { x: rem.x, y: rem.y }; pointerDownPos = { x: rem.x, y: rem.y };
+      } else if (activePointers.size === 0) {
+        const wasDragging = dragMoved;
+        pinchState = null; isDragging = false;
+        if (e.pointerType !== 'mouse') hoverTile = null;
+        updateCursor();
+        if (wasDragging && (performance.now() - lastMoveTime) < 70 && Math.hypot(panVelocityX, panVelocityY) > 1.2) startInertia();
+        else {
+          panVelocityX = 0; panVelocityY = 0;
+          const ct = pixelToTile(canvas.width / 2, canvas.height / 2);
+          if (isInsideMap(ct.x, ct.y)) updateLiveBadge(ct.x, ct.y);
+          requestDraw();
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerup', handlePointerEnd);
+    canvas.addEventListener('pointercancel', handlePointerEnd);
+    canvas.addEventListener('pointerleave', () => { hoverTile = null; requestDraw(); });
+    canvas.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const ct = pixelToTile(e.clientX - rect.left, e.clientY - rect.top);
+      removeBuildingAt(ct.x, ct.y);
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      lastPointerScreen = { x: mx, y: my };
+      startSmoothZoom(Math.sign(e.deltaY) < 0 ? 1.24 : 0.80, mx, my);
+    }, { passive: false });
+
+    function editBuildingLabelAt(x, y) {
+      const target = getBuildingAt(x, y);
+      if (!target) { alert(I18N[curLang].alertTap); return; }
+      const newName = prompt(I18N[curLang].promptName, target.label || '');
+      if (newName === null) return;
+      target.label = newName.trim();
+      updateLiveBadge(x, y); requestDraw();
+    }
+
+    function placeOrToggleBuilding(x, y) {
+      const def = TOOLS[selectedTool];
+      if (!def || def.isEraser || def.isPan || def.isLabel || def.isMove) return;
+
+      const existing = getBuildingAt(x, y);
+      if (existing) {
+        removeBuildingAt(x, y);
+        return;
+      }
+
+      if (isBuildingBlocked(getFootprintTiles(x, y, def.sizeRadius))) return;
+      placedBuildings.push({ id: Date.now() + Math.random(), type: selectedTool, x, y, label: '' });
+      rebuildSpatialCache(); requestDraw();
+    }
+
+    function removeBuildingAt(x, y) {
+      const target = getBuildingAt(x, y);
+      if (!target) return;
+      const idx = placedBuildings.indexOf(target);
+      if (idx !== -1) { placedBuildings.splice(idx, 1); rebuildSpatialCache(); requestDraw(); }
+    }
+
+    function takeScreenshot() {
+      const prevHover = hoverTile; hoverTile = null; draw();
+      const off = document.createElement('canvas'); off.width = canvas.width; off.height = canvas.height;
+      const octx = off.getContext('2d'); octx.drawImage(canvas, 0, 0);
+      const ct = pixelToTile(canvas.width / 2, canvas.height / 2);
+      const stamp = 'Salvage Territory • by Yona S103 • X:' + ct.x + ', Y:' + ct.y;
+      octx.font = 'bold 12px sans-serif';
+      const tw = octx.measureText(stamp).width + 20;
+      octx.fillStyle = 'rgba(15,23,42,0.88)'; octx.fillRect(12, off.height - 36, tw, 24);
+      octx.fillStyle = '#38bdf8'; octx.textAlign = 'left'; octx.textBaseline = 'middle';
+      octx.fillText(stamp, 22, off.height - 24);
+      const link = document.createElement('a'); link.download = 'SalvageTerritory_YonaS103_X' + ct.x + '_Y' + ct.y + '.png';
+      link.href = off.toDataURL('image/png'); link.click();
+      hoverTile = prevHover; requestDraw();
+    }
+
+    function clearMap() {
+      if (placedBuildings.length === 0) return;
+      if (confirm(I18N[curLang].confirmClear)) { placedBuildings = []; rebuildSpatialCache(); requestDraw(); }
+    }
+
+    function exportJSON() { prompt(I18N[curLang].promptExport, JSON.stringify(placedBuildings)); }
+    function importJSON() {
+      const input = prompt(I18N[curLang].promptImport);
+      if (!input) return;
+      try {
+        const parsed = JSON.parse(input);
+        if (Array.isArray(parsed)) {
+          placedBuildings = parsed; rebuildSpatialCache();
+          if (placedBuildings.length > 0) jumpToCoord(placedBuildings[0].x, placedBuildings[0].y);
+          else requestDraw();
+        }
+      } catch (err) { alert(I18N[curLang].alertInvalid); }
+    }
+
+    if (window.innerWidth <= 768) sidebar.classList.add('collapsed');
+    window.addEventListener('resize', resizeCanvas);
+    applyLanguage();
+    rebuildSpatialCache();
+    updateCursor();
+    resizeCanvas();
+  </script>
+</body>
+</html>
+
+  <script>
+
+  </script>
+</body>
+</html>
