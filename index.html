@@ -197,7 +197,7 @@
   }
 </style>
 </head>
-  <body>
+<body>
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand-box">
@@ -312,7 +312,7 @@
       <button class="btn-close-modal" id="btnCloseDonate" onclick="closeDonateModal()">Tutup</button>
     </div>
   </div>
-    <script>
+  <script>
   const SAWERIA_FULL_URL = 'https://saweria.co' + '/widgets/qr?streamKey=bb89391204360d8d5a13884a43f33622';
   const PROMO_CONFIG = {
     textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103)! Traktir kopi via Saweria / QRIS agar peta & fitur terus update • [Klik di Sini] ❤️',
@@ -452,7 +452,7 @@
     { id: 'BT1-03', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 656 },
     { id: 'BT1-04', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 1736 }
   ];
-        let curLang = 'id';
+      let curLang = 'id';
   const I18N = {
     id: {
       title: '🏰 Salvage Territory', close: '✕ Tutup', go: 'Ke Lokasi', castle: '🏰 Kastil',
@@ -754,8 +754,8 @@
       '<span style="font-size:0.69rem">WP: ' + cachedCounts.watchpost + ' | MB: ' + cachedCounts.seat + ' | Compound: ' + cachedCounts.compound + '<br>' +
       'DP 1: ' + cachedCounts.dp1 + ' | DP 2: ' + cachedCounts.dp2 + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>' +
       dupHtml + buffHtml;
-      }
-        const activePointers = new Map();
+          }
+      const activePointers = new Map();
   let isDragging = false, dragMoved = false, pointerDownPos = { x: 0, y: 0 }, lastPanPos = { x: 0, y: 0 }, pinchState = null;
 
   function toggleSidebar() {
@@ -853,7 +853,6 @@
       return { sb, dist: minD, isConnected, isKindOwned };
     });
 
-    // Prioritaskan jenis yang belum dikuasai, lalu urutkan dari jarak terdekat
     scored.sort((a, b) => {
       if (a.isKindOwned !== b.isKindOwned) return a.isKindOwned ? 1 : -1;
       return a.dist - b.dist;
@@ -1329,11 +1328,15 @@
 
   function getFootprintTiles(cx, cy, radius) {
     if (radius === 0) return [{ x: cx, y: cy }];
-    const q0 = cx, r0 = cy - (cx - (cx & 1)) / 2, tiles = [];
-    for (let dq = -radius; dq <= radius; dq++) {
-      for (let dr = Math.max(-radius, -dq - radius); dr <= Math.min(radius, -dq + radius); dr++) {
-        const q = q0 + dq, r = r0 + dr;
-        tiles.push({ x: q, y: r + (q - (q & 1)) / 2 });
+    const tiles = [], cu = rawUnitWorld(cx, cy), maxV = radius * 2;
+    for (let dx = -radius; dx <= radius; dx++) {
+      for (let dy = -radius - 1; dy <= radius + 1; dy++) {
+        const tx = cx + dx, ty = cy + dy;
+        if (!isInsideMap(tx, ty)) continue;
+        const u = rawUnitWorld(tx, ty);
+        const relX = Math.abs(Math.round((u.x - cu.x) / 1.5));
+        const relY = Math.abs(Math.round((u.y - cu.y) / (SQRT3 / 2)));
+        if (relX + relY <= maxV) tiles.push({ x: tx, y: ty });
       }
     }
     return tiles;
@@ -1383,9 +1386,10 @@
   function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => SHADOW_FORBIDDEN_SET.has(key(x, y)) && Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 11); }
   function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
 
+  // Kalibrasi persis: Watchpost 11x10 penuh (maxV = 10) agar setiap sentuhan pojok/sisi langsung terdeteksi!
   function getZoneTiles(cx, cy, zoneType) {
     if (!zoneType) return [];
-    const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 9 : 21;
+    const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 10 : 21;
     const cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
     for (let dx = -scan; dx <= scan; dx++) {
       for (let dy = -scan; dy <= scan; dy++) {
@@ -1410,7 +1414,7 @@
     return false;
   }
   function getBuildingAt(x, y) { return occupiedMap.get(key(x, y)) || null; }
-        function addHexSubpath(px, py, r) {
+      function addHexSubpath(px, py, r) {
     for (let i = 0; i < 6; i++) {
       const vx = COS_A[i] * r;
       const vy = SIN_A[i] * r;
@@ -1661,7 +1665,7 @@
         drawZoneOutline(sqTiles, sqSet, isConn ? '#10b981' : 'rgba(244,63,94,0.85)');
 
         ctx.beginPath();
-        getFootprintTiles(sb.x, sb.y, coreR).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, t.y, hexSize); });
+        getFootprintTiles(sb.x, sb.y, coreR).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
         ctx.fillStyle = coreColor; ctx.fill(); ctx.strokeStyle = isConn ? '#fde047' : '#cffafe'; ctx.lineWidth = isConn ? 2.2 : 1.5; ctx.stroke();
 
         const fLabel = (isConn ? '✅ ' : '') + (curLang === 'id' ? sb.labelId : sb.labelEn);
@@ -1680,7 +1684,6 @@
       }
     });
 
-    // Tampilan Wilayah WP & MB: Saat zoom out hanya render wilayah/garis jalurnya tanpa dot WP!
     if (showZone || isStrategicZoom) {
       [
         { list: cachedWpZoneList, set: cachedWpZoneSet, fill: isStrategicZoom ? 'rgba(56,189,248,0.75)' : TOOLS.watchpost.zoneColor, line: '#38bdf8' },
@@ -1762,7 +1765,6 @@
         const txt = hasCustom ? b.label : def.short;
         if (txt) drawCenterBuildingText(center.x, center.y, txt, def.sizeRadius, hasCustom);
       } else {
-        // Saat zoom out, WP tidak digambar dot-nya (hanya garis/wilayah biru WP di atas)
         if (b.type === 'watchpost') continue;
         ctx.fillStyle = def.color; ctx.strokeStyle = def.strokeColor || '#ffffff'; ctx.lineWidth = 1.3;
         ctx.beginPath(); ctx.arc(center.x, center.y, b.type === 'barrier' ? 3 : 5.5, 0, Math.PI * 2); ctx.fill();
@@ -1813,7 +1815,6 @@
     }
   }
 
-  // Auto Jalur WP Hemat: melompat sesuai radius zona WP (11x10) sampai menyentuh batas kotak fasilitas
   function autoBuildWpPathTo(targetX, targetY) {
     const anchors = placedBuildings.filter(b => b.type === 'watchpost' || b.type === 'seat' || b.type === 'dp1' || b.type === 'dp2');
     if (anchors.length === 0) {
@@ -1821,16 +1822,22 @@
       return;
     }
 
+    let startAnchor = anchors[0], minDist = Infinity;
+    anchors.forEach(a => {
+      const d = Math.hypot(targetX - a.x, targetY - a.y);
+      if (d < minDist) { minDist = d; startAnchor = a; }
+    });
+
     let destX = targetX, destY = targetY;
     if (isBuildingBlocked([{ x: destX, y: destY }])) {
-      let bestFree = null, bestD = Infinity;
+      let bestFree = null, bestScore = Infinity;
       for (let r = 1; r <= 14; r++) {
         for (let dx = -r; dx <= r; dx++) {
           for (let dy = -r; dy <= r; dy++) {
             const tx = targetX + dx, ty = targetY + dy;
             if (!isBuildingBlocked([{ x: tx, y: ty }])) {
-              const d = Math.hypot(dx, dy);
-              if (d < bestD) { bestD = d; bestFree = { x: tx, y: ty }; }
+              const score = Math.hypot(tx - targetX, ty - targetY) * 2 + Math.hypot(tx - startAnchor.x, ty - startAnchor.y);
+              if (score < bestScore) { bestScore = score; bestFree = { x: tx, y: ty }; }
             }
           }
         }
@@ -1840,47 +1847,45 @@
       destX = bestFree.x; destY = bestFree.y;
     }
 
-    let startAnchor = anchors[0], minDist = Infinity;
-    anchors.forEach(a => {
-      const d = Math.hypot(destX - a.x, destY - a.y);
-      if (d < minDist) { minDist = d; startAnchor = a; }
-    });
-
     pushUndoSnapshot();
     let curX = startAnchor.x, curY = startAnchor.y;
     const added = [];
-    for (let step = 0; step < 90; step++) {
+    const visitedBuckets = new Set([Math.round(curX / 6) + ',' + Math.round(curY / 6)]);
+
+    for (let step = 0; step < 65; step++) {
       const remX = destX - curX, remY = destY - curY;
-      // Berhenti otomatis jika zona WP terakhir sudah mencakup titik tujuan (radius X <= 5, radius Y <= 5)
       if (Math.abs(remX) <= 5 && Math.abs(remY) <= 5) {
-        if (step === 0 && !isBuildingBlocked([{ x: destX, y: destY }])) {
-          const wpEnd = { id: Date.now() + Math.random(), type: 'watchpost', x: destX, y: destY, label: '' };
+        if ((remX !== 0 || remY !== 0) && !isBuildingBlocked([{ x: destX, y: destY }])) {
+          const wpEnd = { id: Date.now() + Math.random() + step, type: 'watchpost', x: destX, y: destY, label: '' };
           placedBuildings.push(wpEnd);
           occupiedMap.set(key(destX, destY), wpEnd);
           added.push(wpEnd);
         }
         break;
       }
-      // Lompatan hemat 10 petak horizontal & 9 petak vertikal (zona WP 11x10 tetap saling menyambung)
-      const stepX = Math.max(-10, Math.min(10, remX));
-      const stepY = Math.max(-9, Math.min(9, remY));
-      let nextX = curX + stepX, nextY = curY + stepY;
 
-      if (isBuildingBlocked([{ x: nextX, y: nextY }])) {
-        let foundDetour = false;
-        for (let r = 1; r <= 12 && !foundDetour; r++) {
-          for (let ox = -r; ox <= r && !foundDetour; ox++) {
-            for (let oy = -r; oy <= r && !foundDetour; oy++) {
-              const cx = nextX + ox, cy = nextY + oy;
-              if (!isBuildingBlocked([{ x: cx, y: cy }])) {
-                nextX = cx; nextY = cy; foundDetour = true;
-              }
+      const jumpX = remX === 0 ? 0 : (remX > 0 ? Math.min(10, remX) : Math.max(-10, remX));
+      const jumpY = remY === 0 ? 0 : (remY > 0 ? Math.min(9, remY) : Math.max(-9, remY));
+      let nextX = curX + jumpX, nextY = curY + jumpY;
+
+      if (isBuildingBlocked([{ x: nextX, y: nextY }]) || visitedBuckets.has(Math.round(nextX / 6) + ',' + Math.round(nextY / 6))) {
+        let bestCand = null, bestScore = Infinity;
+        for (let ox = -10; ox <= 10; ox++) {
+          for (let oy = -9; oy <= 9; oy++) {
+            if (Math.abs(ox) < 4 && Math.abs(oy) < 4) continue;
+            const cx = curX + ox, cy = curY + oy;
+            const bucket = Math.round(cx / 6) + ',' + Math.round(cy / 6);
+            if (!visitedBuckets.has(bucket) && !isBuildingBlocked([{ x: cx, y: cy }])) {
+              const dDest = Math.hypot(destX - cx, destY - cy);
+              if (dDest < bestScore) { bestScore = dDest; bestCand = { x: cx, y: cy }; }
             }
           }
         }
-        if (!foundDetour) break;
+        if (!bestCand) break;
+        nextX = bestCand.x; nextY = bestCand.y;
       }
 
+      visitedBuckets.add(Math.round(nextX / 6) + ',' + Math.round(nextY / 6));
       const wpObj = { id: Date.now() + Math.random() + step, type: 'watchpost', x: nextX, y: nextY, label: '' };
       placedBuildings.push(wpObj);
       occupiedMap.set(key(nextX, nextY), wpObj);
@@ -2319,4 +2324,3 @@
 </script>
 </body>
 </html>
-
