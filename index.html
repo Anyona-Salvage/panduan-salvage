@@ -288,17 +288,21 @@
     <div class="donate-modal" onclick="event.stopPropagation()">
       <h2 id="donTitle">☕ Traktir Kopi • Yona S103</h2>
       <p id="donDesc">Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.</p>
-      <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Dukung via Saweria / QRIS (ID)</a>
+      <div style="background:#fff;border-radius:10px;padding:6px;display:flex;justify-content:center;align-items:center;overflow:hidden;">
+        <iframe id="saweriaQrFrame" src="https://saweria.co" style="width:170px;height:170px;border:none;overflow:hidden;" scrolling="no"></iframe>
+      </div>
+      <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Buka Halaman Saweria / QRIS (ID)</a>
       <a class="donate-link-btn btn-paypal" id="btnPaypalLink" href="https://paypal.me" target="_blank" rel="noopener">💳 Support via PayPal (Global / EN)</a>
       <a class="donate-link-btn btn-tiktok" id="btnTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok @ttyona_s103</a>
       <button class="btn-close-modal" id="btnCloseDonate" onclick="closeDonateModal()">Tutup</button>
     </div>
   </div>
   <script>
+  const SAWERIA_FULL_URL = 'https://saweria.co' + '/widgets/qr?streamKey=bb89391204360d8d5a13884a43f33622';
   const PROMO_CONFIG = {
     textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103)! Traktir kopi via Saweria / QRIS agar peta & fitur terus update • [Klik di Sini] ❤️',
     textEn: '☕ Support Salvage Territory (by Yona S103)! Buy me a coffee via Saweria / PayPal to keep the map & features updated • [Click Here] ❤️',
-    saweriaLink: 'https://saweria.co',
+    saweriaLink: SAWERIA_FULL_URL,
     paypalLink: 'https://paypal.me',
     tiktokLink: 'https://tiktok.com'
   };
@@ -455,7 +459,7 @@
       alertInvalid: 'Format kode/file tidak valid!',
       donTitle: '☕ Traktir Kopi • Yona S103',
       donDesc: 'Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.',
-      donSaweria: '🧡 Dukung via Saweria / QRIS (ID)',
+      donSaweria: '🧡 Buka Halaman Saweria / QRIS (ID)',
       donPaypal: '💳 Support via PayPal (Global / EN)',
       donTiktok: '🎵 TikTok @ttyona_s103',
       donClose: 'Tutup',
@@ -494,7 +498,7 @@
       alertInvalid: 'Invalid code/file format!',
       donTitle: '☕ Buy Me a Coffee • Yona S103',
       donDesc: 'Thank you for using Salvage Territory! Your support keeps map data & new features coming.',
-      donSaweria: '🧡 Support via Saweria / QRIS (ID)',
+      donSaweria: '🧡 Open Saweria / QRIS Page (ID)',
       donPaypal: '💳 Support via PayPal (Global / EN)',
       donTiktok: '🎵 TikTok @ttyona_s103',
       donClose: 'Close',
@@ -531,7 +535,7 @@
   };
 
   (function initDismissibleTicker() {
-    PROMO_CONFIG.saweriaLink = 'https://saweria.co';
+    PROMO_CONFIG.saweriaLink = SAWERIA_FULL_URL;
     PROMO_CONFIG.tiktokLink = 'https://tiktok.com';
     const ticker = document.querySelector('.promo-ticker');
     if (ticker && !ticker.querySelector('.close-ticker-btn')) {
@@ -550,6 +554,8 @@
   })();
 
   function openDonateModal() {
+    const qrFrame = document.getElementById('saweriaQrFrame');
+    if (qrFrame && qrFrame.src !== SAWERIA_FULL_URL) qrFrame.src = SAWERIA_FULL_URL;
     document.getElementById('donateBackdrop').classList.add('open');
   }
   function closeDonateModal(e) {
@@ -650,8 +656,8 @@
       '<b>' + t.totalObj + ':</b> ' + placedBuildings.length + ' &nbsp;|&nbsp; <b>' + t.area + ':</b> ' + cachedTotalZoneCount + ' tiles<br>' +
       '<span style="font-size:0.69rem">WP: ' + cachedCounts.watchpost + ' | MB: ' + cachedCounts.seat + ' | Compound: ' + cachedCounts.compound + '<br>' +
       'DP 1: ' + cachedCounts.dp1 + ' | DP 2: ' + cachedCounts.dp2 + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>';
-  }
-  const activePointers = new Map();
+      }
+      const activePointers = new Map();
   let isDragging = false, dragMoved = false, pointerDownPos = { x: 0, y: 0 }, lastPanPos = { x: 0, y: 0 }, pinchState = null;
 
   function toggleSidebar() {
@@ -998,8 +1004,10 @@
     const sawEl = document.getElementById('btnSaweriaLink');
     if (sawEl) {
       sawEl.innerText = t.donSaweria;
-      sawEl.href = 'https://saweria.co';
+      sawEl.href = SAWERIA_FULL_URL;
     }
+    const qrFrame = document.getElementById('saweriaQrFrame');
+    if (qrFrame) qrFrame.src = SAWERIA_FULL_URL;
     const payEl = document.getElementById('btnPaypalLink');
     payEl.innerText = t.donPaypal;
     payEl.href = PROMO_CONFIG.paypalLink;
@@ -1136,13 +1144,17 @@
     return tiles;
   }
 
-  // Kalibrasi persis dari tangkapan layar game: zona fasilitas persegi 21x21 (dx: -10..+10, dy: -10..+10)
-  function getFacilitySquareTiles(cx, cy, halfSpan) {
-    const tiles = [];
-    for (let dx = -halfSpan; dx <= halfSpan; dx++) {
-      for (let dy = -halfSpan; dy <= halfSpan; dy++) {
+  // Ukuran tetap persegi rata atas-bawah untuk Kill Zone Fasilitas (21x21)
+  function getFacilitySquareTiles(cx, cy, halfHoriz, maxV) {
+    const tiles = [], cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
+    for (let dx = -scan; dx <= scan; dx++) {
+      for (let dy = -scan; dy <= scan; dy++) {
         const tx = cx + dx, ty = cy + dy;
-        if (isInsideMap(tx, ty)) tiles.push({ x: tx, y: ty });
+        if (!isInsideMap(tx, ty)) continue;
+        const u = rawUnitWorld(tx, ty);
+        if (Math.abs(Math.round((u.x - cu.x) / 1.5)) <= halfHoriz && Math.abs(Math.round((u.y - cu.y) / (SQRT3 / 2))) <= maxV) {
+          tiles.push({ x: tx, y: ty });
+        }
       }
     }
     return tiles;
@@ -1166,7 +1178,7 @@
   SHADOW_BUILDINGS.forEach(sb => {
     const coreR = getShadowCoreRadius(sb.lvl);
     getFootprintTiles(sb.x, sb.y, coreR).forEach(t => SHADOW_CORE_SET.add(key(t.x, t.y)));
-    getFacilitySquareTiles(sb.x, sb.y, 10).forEach(t => SHADOW_FORBIDDEN_SET.add(key(t.x, t.y)));
+    getFacilitySquareTiles(sb.x, sb.y, 10, 20).forEach(t => SHADOW_FORBIDDEN_SET.add(key(t.x, t.y)));
   });
 
   function isInsideCentralComplex(x, y) {
@@ -1174,30 +1186,22 @@
   }
   function getSanctuaryAt(x, y) { return SANCTUARIES.find(s => getFootprintTiles(s.x, s.y, 7).some(t => t.x === x && t.y === y)); }
   function getRebelCityAt(x, y) { return REBEL_CITIES.find(rc => getFootprintTiles(rc.x, rc.y, 6).some(t => t.x === x && t.y === y)); }
-  function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 10); }
+  function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => SHADOW_FORBIDDEN_SET.has(key(x, y)) && Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 11); }
   function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
 
-  // Kalibrasi persis dari game: Watchpost 11x10 (dx: -5..+5, dy: -5..+4)
+  // Ukuran Watchpost tetap konstan 11x10 rata atas-bawah di semua kolom (tidak bergerigi & tidak berubah)
   function getZoneTiles(cx, cy, zoneType) {
     if (!zoneType) return [];
-    const tiles = [];
-    if (zoneType === 'watchpost') {
-      for (let dx = -5; dx <= 5; dx++) {
-        for (let dy = -5; dy <= 4; dy++) {
-          const tx = cx + dx, ty = cy + dy;
-          if (isInsideMap(tx, ty)) tiles.push({ x: tx, y: ty });
-        }
-      }
-      return tiles;
-    }
-    const halfVert = 11, halfHoriz = 10;
-    const cu = rawUnitWorld(cx, cy), maxV = halfVert * 2, scan = halfHoriz + halfVert + 2;
+    const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 9 : 21;
+    const cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
     for (let dx = -scan; dx <= scan; dx++) {
       for (let dy = -scan; dy <= scan; dy++) {
         const tx = cx + dx, ty = cy + dy;
         if (!isInsideMap(tx, ty)) continue;
         const u = rawUnitWorld(tx, ty);
-        if (Math.abs(Math.round((u.x - cu.x) / 1.5)) <= halfHoriz && Math.abs(Math.round((u.y - cu.y) / (SQRT3 / 2))) <= maxV) {
+        const relX = Math.round((u.x - cu.x) / 1.5);
+        const relY = Math.round((u.y - cu.y) / (SQRT3 / 2));
+        if (Math.abs(relX) <= halfHoriz && Math.abs(relY) <= maxV) {
           tiles.push({ x: tx, y: ty });
         }
       }
@@ -1449,14 +1453,14 @@
       }
     });
 
-    // Fasilitas (Lvl 1-4): Zona Kill Zone persegi 21x21 + Inti fasilitas + Nama & Buff
+    // Fasilitas (Lvl 1-4): Kill Zone persegi rata atas-bawah 21x21 + Inti fasilitas + Nama & Buff
     SHADOW_BUILDINGS.forEach(sb => {
       const cp = tileToPixel(sb.x, sb.y);
       if (cp.x < -hexSize * 16 || cp.x > canvas.width + hexSize * 16 || cp.y < -hexSize * 16 || cp.y > canvas.height + hexSize * 16) return;
       const coreR = getShadowCoreRadius(sb.lvl);
       const coreColor = sb.lvl === 4 ? '#0891b2' : sb.lvl === 3 ? '#0d9488' : sb.lvl === 2 ? '#2563eb' : '#4f46e5';
       if (!isStrategicZoom) {
-        const sqTiles = getFacilitySquareTiles(sb.x, sb.y, 10);
+        const sqTiles = getFacilitySquareTiles(sb.x, sb.y, 10, 20);
         const sqSet = new Set(sqTiles.map(t => key(t.x, t.y)));
         ctx.beginPath();
         sqTiles.forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
@@ -1650,14 +1654,14 @@
     const added = [];
     for (let step = 0; step < 80; step++) {
       const remX = destX - curX, remY = destY - curY;
-      if (Math.abs(remX) <= 5 && remY >= -5 && remY <= 4) {
+      if (Math.abs(remX) <= 5 && Math.abs(remY) <= 5) {
         if (!isBuildingBlocked([{ x: destX, y: destY }])) {
           added.push({ id: Date.now() + Math.random() + step, type: 'watchpost', x: destX, y: destY, label: '' });
         }
         break;
       }
       const stepX = Math.max(-10, Math.min(10, remX));
-      const stepY = remY >= 0 ? Math.min(9, remY) : Math.max(-9, remY);
+      const stepY = Math.max(-9, Math.min(9, remY));
       let nextX = curX + stepX, nextY = curY + stepY;
 
       if (isBuildingBlocked([{ x: nextX, y: nextY }])) {
@@ -1787,7 +1791,6 @@
             requestDraw();
             return;
           } else if (selectedTool !== 'eraser' && selectedTool !== 'label' && selectedTool !== 'autowp') {
-            // Tahan 220ms pada bangunan yang sudah terpasang -> langsung bisa digeser tanpa ganti alat!
             holdDragTimer = setTimeout(() => {
               if (!dragMoved && isDragging && activePointers.size === 1) {
                 closeBuildingPop();
@@ -1920,7 +1923,6 @@
             closeBuildingPop();
             removeBuildingAt(ct.x, ct.y);
           } else if (existing) {
-            // Ketuk bangunan yang sudah terpasang -> munculkan menu cepat Nama / Hapus tepat di atasnya!
             if (selectedBuildingPop === existing) closeBuildingPop();
             else openBuildingPop(existing);
             requestDraw();
