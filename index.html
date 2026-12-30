@@ -43,14 +43,24 @@
   .landmark-btn.active-toggle { border-color:#a855f7; color:#fff; background:#2e1065; }
   .landmark-btn.active-rebel { border-color:#ef4444; color:#fff; background:#450a0a; }
   .landmark-btn.active-shadow { border-color:#06b6d4; color:#fff; background:#083344; }
+  .landmark-btn.active-nearest { border-color:#10b981; color:#fff; background:#064e3b; }
   .suaka-drawer { display:none; grid-template-columns:repeat(2,1fr); gap:4px; background:#0f172a; border:1px solid #7e22ce; padding:5px; border-radius:8px; }
   .suaka-drawer.open { display:grid; }
   .suaka-sub-btn { background:#1e1b4b; border:1px solid #6b21a8; color:#f3e8ff; padding:6px 4px; border-radius:6px; font-size:.72rem; font-weight:600; cursor:pointer; }
   .rebel-drawer { display:none; grid-template-columns:repeat(3,1fr); gap:4px; background:#0f172a; border:1px solid #b91c1c; padding:5px; border-radius:8px; }
   .rebel-drawer.open { display:grid; }
   .rebel-sub-btn { background:#450a0a; border:1px solid #991b1b; color:#fecaca; padding:5px 3px; border-radius:6px; font-size:.69rem; font-weight:600; cursor:pointer; }
-  .shadow-drawer { display:none; flex-direction:column; gap:5px; background:#0f172a; border:1px solid #0891b2; padding:6px; border-radius:8px; max-height:260px; overflow-y:auto; }
-  .shadow-drawer.open { display:flex; }
+  .shadow-drawer, .nearest-drawer { display:none; flex-direction:column; gap:5px; background:#0f172a; border:1px solid #0891b2; padding:6px; border-radius:8px; max-height:260px; overflow-y:auto; }
+  .nearest-drawer { border-color:#10b981; }
+  .shadow-drawer.open, .nearest-drawer.open { display:flex; }
+  .nearest-card { background:#064e3b; border:1px solid #10b981; border-radius:6px; padding:6px; display:flex; flex-direction:column; gap:3px; }
+  .nearest-card.owned { background:#1e293b; border-color:#475569; opacity:0.8; }
+  .nearest-top { display:flex; justify-content:space-between; align-items:center; font-size:.68rem; font-weight:700; color:#fff; gap:4px; }
+  .nearest-buff { font-size:.62rem; color:#fde047; font-weight:600; }
+  .nearest-actions { display:flex; gap:4px; margin-top:2px; }
+  .nearest-actions button { flex:1; border:none; border-radius:4px; padding:4px 5px; font-size:.64rem; font-weight:700; cursor:pointer; color:#fff; }
+  .btn-near-go { background:#0284c7; }
+  .btn-near-wp { background:#d97706; }
   .shadow-acc-item { background:rgba(8,51,68,0.45); border:1px solid #155e75; border-radius:6px; overflow:hidden; }
   .shadow-acc-btn {
     width:100%; background:rgba(14,116,144,0.32); border:none; color:#67e8f9;
@@ -80,7 +90,9 @@
   .action-row { display:flex; gap:5px; }
   button.btn-sec { flex:1; padding:7px 4px; background:#334155; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:.74rem; font-weight:600; }
   button.btn-danger { background:#991b1b; }
-  .stats { background:#0f172a; padding:7px 8px; border-radius:6px; font-size:.72rem; color:var(--mut); line-height:1.4; }
+  .stats { background:#0f172a; padding:7px 8px; border-radius:6px; font-size:.71rem; color:var(--mut); line-height:1.42; border:1px solid #334155; }
+  .buff-summary-box { margin-top:5px; padding-top:5px; border-top:1px dashed #334155; color:#e2e8f0; font-size:.68rem; }
+  .dup-warn { color:#fca5a5; background:#450a0a; border:1px solid #ef4444; padding:3px 5px; border-radius:4px; margin-top:4px; font-weight:700; font-size:.66rem; }
   .credit-footer { text-align:center; font-size:.68rem; color:#64748b; padding-top:2px; font-weight:600; }
   .canvas-container { flex:1; height:100%; position:relative; background:#0f172a; touch-action:none; overflow:hidden; }
   canvas { display:block; width:100%; height:100%; touch-action:none; }
@@ -91,21 +103,23 @@
   .lang-pill-btn { color:#38bdf8; }
   .live-coord { background:rgba(15,23,42,.92); border:1px solid var(--bd); color:#f8fafc; padding:7px 10px; border-radius:8px; font-size:.76rem; font-weight:600; line-height:1.3; }
   .strategic-legend { display:none !important; }
-  .floating-controls { display:flex; flex-direction:column; gap:6px; pointer-events:auto; position:relative; }
-  .float-btn { width:38px; height:38px; border-radius:8px; background:rgba(15,23,42,.95); border:1px solid var(--bd); color:#f8fafc; font-size:1rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .floating-controls { display:flex; flex-direction:column; gap:5px; pointer-events:auto; position:relative; }
+  .float-btn { width:36px; height:36px; border-radius:8px; background:rgba(15,23,42,.95); border:1px solid var(--bd); color:#f8fafc; font-size:.95rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .float-btn.active-float { background:#38bdf8; color:#0f172a; }
   .float-btn.ss-btn { border-color:#38bdf8; background:rgba(14,116,144,.92); }
   .float-btn.suaka-float-btn { border-color:#a855f7; background:rgba(59,7,100,.92); }
   .float-btn.rebel-float-btn { border-color:#ef4444; background:rgba(127,29,29,.92); }
   .float-btn.shadow-float-btn { border-color:#06b6d4; background:rgba(8,51,68,.92); }
-  .floating-suaka-menu { position:absolute; right:44px; top:160px; background:rgba(15,23,42,.97); border:1px solid #a855f7; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:4px; width:136px; z-index:25; }
+  .float-btn.nearest-float-btn { border-color:#10b981; background:rgba(6,78,59,.94); }
+  .floating-suaka-menu { position:absolute; right:42px; top:150px; background:rgba(15,23,42,.97); border:1px solid #a855f7; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:4px; width:136px; z-index:25; }
   .floating-suaka-menu.open { display:flex; }
   .floating-suaka-menu button { background:#1e1b4b; border:1px solid #6b21a8; color:#f3e8ff; padding:6px 8px; border-radius:6px; font-size:.75rem; font-weight:600; cursor:pointer; text-align:left; }
-  .floating-rebel-menu { position:absolute; right:44px; top:160px; background:rgba(15,23,42,.97); border:1px solid #ef4444; border-radius:10px; padding:6px; display:none; grid-template-columns:repeat(3,1fr); gap:4px; width:215px; max-width:calc(100vw - 64px); z-index:25; }
+  .floating-rebel-menu { position:absolute; right:42px; top:150px; background:rgba(15,23,42,.97); border:1px solid #ef4444; border-radius:10px; padding:6px; display:none; grid-template-columns:repeat(3,1fr); gap:4px; width:215px; max-width:calc(100vw - 64px); z-index:25; }
   .floating-rebel-menu.open { display:grid; }
   .floating-rebel-menu button { background:#450a0a; border:1px solid #991b1b; color:#fecaca; padding:6px 4px; border-radius:6px; font-size:.7rem; font-weight:600; cursor:pointer; text-align:center; }
-  .floating-shadow-menu { position:absolute; right:44px; top:120px; background:rgba(15,23,42,.97); border:1px solid #06b6d4; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:5px; width:255px; max-width:calc(100vw - 64px); max-height:60dvh; overflow-y:auto; z-index:25; }
-  .floating-shadow-menu.open { display:flex; }
+  .floating-shadow-menu, .floating-nearest-menu { position:absolute; right:42px; top:110px; background:rgba(15,23,42,.97); border:1px solid #06b6d4; border-radius:10px; padding:6px; display:none; flex-direction:column; gap:5px; width:255px; max-width:calc(100vw - 64px); max-height:60dvh; overflow-y:auto; z-index:25; }
+  .floating-nearest-menu { border-color:#10b981; }
+  .floating-shadow-menu.open, .floating-nearest-menu.open { display:flex; }
   .building-pop-bar {
     position:fixed; display:none; align-items:center; gap:5px;
     background:rgba(15,23,42,.96); border:1.5px solid #fde047;
@@ -183,7 +197,7 @@
   }
 </style>
 </head>
-<body>
+  <body>
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand-box">
@@ -207,7 +221,8 @@
       <button class="landmark-btn" id="btnFull" onclick="fitWholeMap()">🌐 Full Map</button>
       <button class="landmark-btn" id="btnSuakaSide" onclick="toggleSuakaSide()">😈 Suaka ▾</button>
       <button class="landmark-btn" id="btnRebelSide" onclick="toggleRebelSide()">⚔ Pemberontak ▾</button>
-      <button class="landmark-btn" id="btnShadowSide" style="grid-column:span 2;" onclick="toggleShadowSide()">🛰 Fasilitas (Lvl 1–4) ▾</button>
+      <button class="landmark-btn" id="btnShadowSide" onclick="toggleShadowSide()">🛰 Fasilitas ▾</button>
+      <button class="landmark-btn" id="btnNearestSide" onclick="toggleNearestSide()">🎯 Terdekat ▾</button>
     </div>
     <div class="suaka-drawer" id="suakaDrawer">
       <button class="suaka-sub-btn" id="sSide1" onclick="jumpToCoord(1196,1500);toggleSuakaSide(false)">⬆ Suaka 01</button>
@@ -217,6 +232,7 @@
     </div>
     <div class="rebel-drawer" id="rebelDrawer"></div>
     <div class="shadow-drawer" id="shadowDrawer"></div>
+    <div class="nearest-drawer" id="nearestDrawer"></div>
     <div class="tool-group" id="toolList"></div>
     <div class="stats" id="statsBox"></div>
     <div class="controls">
@@ -260,6 +276,7 @@
         <button class="float-btn suaka-float-btn" id="btnFloatSuaka" onclick="toggleFloatSuaka()">😈</button>
         <button class="float-btn rebel-float-btn" id="btnFloatRebel" onclick="toggleFloatRebel()">⚔</button>
         <button class="float-btn shadow-float-btn" id="btnFloatShadow" onclick="toggleFloatShadow()">🛰</button>
+        <button class="float-btn nearest-float-btn" id="btnFloatNearest" onclick="toggleFloatNearest()">🎯</button>
         <button class="float-btn ss-btn" onclick="takeScreenshot()">📸</button>
         <div class="floating-suaka-menu" id="floatingSuakaMenu">
           <button id="sFloat1" onclick="jumpToCoord(1196,1500);toggleFloatSuaka(false)">⬆ Suaka 01</button>
@@ -269,6 +286,7 @@
         </div>
         <div class="floating-rebel-menu" id="floatingRebelMenu"></div>
         <div class="floating-shadow-menu" id="floatingShadowMenu"></div>
+        <div class="floating-nearest-menu" id="floatingNearestMenu"></div>
       </div>
     </div>
 
@@ -288,16 +306,13 @@
     <div class="donate-modal" onclick="event.stopPropagation()">
       <h2 id="donTitle">☕ Traktir Kopi • Yona S103</h2>
       <p id="donDesc">Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.</p>
-      <div style="background:#fff;border-radius:10px;padding:6px;display:flex;justify-content:center;align-items:center;overflow:hidden;">
-        <iframe id="saweriaQrFrame" src="https://saweria.co" style="width:170px;height:170px;border:none;overflow:hidden;" scrolling="no"></iframe>
-      </div>
-      <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Buka Halaman Saweria / QRIS (ID)</a>
+      <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Dukung via Saweria / QRIS (ID)</a>
       <a class="donate-link-btn btn-paypal" id="btnPaypalLink" href="https://paypal.me" target="_blank" rel="noopener">💳 Support via PayPal (Global / EN)</a>
       <a class="donate-link-btn btn-tiktok" id="btnTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok @ttyona_s103</a>
       <button class="btn-close-modal" id="btnCloseDonate" onclick="closeDonateModal()">Tutup</button>
     </div>
   </div>
-  <script>
+    <script>
   const SAWERIA_FULL_URL = 'https://saweria.co' + '/widgets/qr?streamKey=bb89391204360d8d5a13884a43f33622';
   const PROMO_CONFIG = {
     textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103)! Traktir kopi via Saweria / QRIS agar peta & fitur terus update • [Klik di Sini] ❤️',
@@ -437,11 +452,11 @@
     { id: 'BT1-03', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 656 },
     { id: 'BT1-04', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1736, y: 1736 }
   ];
-      let curLang = 'id';
+        let curLang = 'id';
   const I18N = {
     id: {
       title: '🏰 Salvage Territory', close: '✕ Tutup', go: 'Ke Lokasi', castle: '🏰 Kastil',
-      suaka: '😈 Suaka', rebel: '⚔ Pemberontak', shadow: '🛰 Fasilitas (Lvl 1–4)',
+      suaka: '😈 Suaka', rebel: '⚔ Pemberontak', shadow: '🛰 Fasilitas', nearest: '🎯 Terdekat',
       full: '🌐 Full Map', s1: '⬆ Suaka 01', s2: '⬅ Suaka 02',
       s3: '⬇ Suaka 03', s4: '➡ Suaka 04', zone: 'Tampilkan Zona Wilayah (WP & MB)',
       coords: 'Tampilkan Angka Koordinat di Grid', save: '💾 Simpan', load: '📂 Muat',
@@ -459,16 +474,26 @@
       alertInvalid: 'Format kode/file tidak valid!',
       donTitle: '☕ Traktir Kopi • Yona S103',
       donDesc: 'Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.',
-      donSaweria: '🧡 Buka Halaman Saweria / QRIS (ID)',
+      donSaweria: '🧡 Dukung via Saweria / QRIS (ID)',
       donPaypal: '💳 Support via PayPal (Global / EN)',
       donTiktok: '🎵 TikTok @ttyona_s103',
       donClose: 'Tutup',
+      connActive: '✅ TERHUBUNG',
+      connNone: '⏳ Belum Terhubung',
+      buffHeader: '✨ Buff Aktif',
+      noBuffYet: 'Belum ada fasilitas terhubung ke wilayah WP/MB.',
+      dupWarning: '⚠️ Jenis Dobel (Maks. 1 per jenis):',
+      nearGo: '📍 Lihat',
+      nearAuto: '⚡ Auto WP',
+      nearOwned: '✅ Terhubung',
+      nearDist: 'Jarak:',
+      nearUnit: 'petak',
       tools: {
         pan: { name: 'Geser Peta (Pan)', desc: 'Geser layar • Tahan bangunan = geser bangunan', dock: 'Geser' },
         move: { name: 'Pindah Bangunan (Move)', desc: 'Seret bangunan terpasang ke petak baru', dock: 'Pindah' },
         label: { name: 'Beri Nama / Nomor', desc: 'Tap bangunan untuk isi nama di tengah', dock: 'Nama' },
         eraser: { name: 'Penghapus (Eraser)', desc: 'Tap bangunan untuk hapus (atau tap ulang)', dock: 'Hapus' },
-        autowp: { name: 'Auto Jalur WP (Otomatis)', desc: 'Tap target fasilitas = tarik jalur WP otomatis', dock: 'Auto WP' },
+        autowp: { name: 'Auto Jalur WP (Hemat)', desc: 'Tap target fasilitas = tarik jalur WP otomatis', dock: 'Auto WP' },
         watchpost: { name: 'Watchpost Manual (WP)', desc: '1 tile (11×10) • Tahan/tap bangunan = geser/hapus', dock: 'WP' },
         seat: { name: 'Alliance Seat (MB Aliansi)', desc: '19 tiles • Tahan/tap bangunan = geser/hapus', dock: 'MB' },
         compound: { name: 'Compound (Markas Pemain)', desc: '7 tiles • Garis luar kuning • Tahan/tap = atur', dock: 'Compound' },
@@ -480,7 +505,7 @@
     },
     en: {
       title: '🏰 Salvage Territory', close: '✕ Close', go: 'Go', castle: '🏰 Castle',
-      suaka: '😈 Sanctuary', rebel: '⚔ Rebel City', shadow: '🛰 Facilities (Lvl 1–4)',
+      suaka: '😈 Sanctuary', rebel: '⚔ Rebel City', shadow: '🛰 Facilities', nearest: '🎯 Nearest',
       full: '🌐 Full Map', s1: '⬆ Sanctuary 01', s2: '⬅ Sanctuary 02',
       s3: '⬇ Sanctuary 03', s4: '➡ Sanctuary 04', zone: 'Show Territory Zones (WP & MB)',
       coords: 'Show Grid Coordinates', save: '💾 Save', load: '📂 Load',
@@ -498,16 +523,26 @@
       alertInvalid: 'Invalid code/file format!',
       donTitle: '☕ Buy Me a Coffee • Yona S103',
       donDesc: 'Thank you for using Salvage Territory! Your support keeps map data & new features coming.',
-      donSaweria: '🧡 Open Saweria / QRIS Page (ID)',
+      donSaweria: '🧡 Support via Saweria / QRIS (ID)',
       donPaypal: '💳 Support via PayPal (Global / EN)',
       donTiktok: '🎵 TikTok @ttyona_s103',
       donClose: 'Close',
+      connActive: '✅ CONNECTED',
+      connNone: '⏳ Not Connected',
+      buffHeader: '✨ Active Buffs',
+      noBuffYet: 'No facility connected to WP/MB territory yet.',
+      dupWarning: '⚠️ Duplicate Type (Max 1 per type):',
+      nearGo: '📍 View',
+      nearAuto: '⚡ Auto WP',
+      nearOwned: '✅ Connected',
+      nearDist: 'Dist:',
+      nearUnit: 'tiles',
       tools: {
         pan: { name: 'Pan Map', desc: 'Pan map • Hold existing building to drag', dock: 'Pan' },
         move: { name: 'Move Building', desc: 'Drag an existing building to a new tile', dock: 'Move' },
         label: { name: 'Set Name / Slot', desc: 'Tap building to place big name in center', dock: 'Name' },
         eraser: { name: 'Eraser', desc: 'Tap building to remove (or tap again)', dock: 'Erase' },
-        autowp: { name: 'Auto WP Path', desc: 'Tap target facility = auto-build WP line', dock: 'Auto WP' },
+        autowp: { name: 'Auto WP Path (Smart)', desc: 'Tap target facility = auto-build WP line', dock: 'Auto WP' },
         watchpost: { name: 'Manual Watchpost (WP)', desc: '1 tile (11×10) • Hold/tap building to edit', dock: 'WP' },
         seat: { name: 'Alliance Seat (MB)', desc: '19 tiles • Hold/tap building to edit', dock: 'MB' },
         compound: { name: 'Compound (Player Base)', desc: '7 tiles • Gold border • Hold/tap to edit', dock: 'Compound' },
@@ -554,8 +589,6 @@
   })();
 
   function openDonateModal() {
-    const qrFrame = document.getElementById('saweriaQrFrame');
-    if (qrFrame && qrFrame.src !== SAWERIA_FULL_URL) qrFrame.src = SAWERIA_FULL_URL;
     document.getElementById('donateBackdrop').classList.add('open');
   }
   function closeDonateModal(e) {
@@ -582,6 +615,7 @@
   const occupiedMap = new Map();
   let cachedWpZoneList = [], cachedMbZoneList = [], cachedWpZoneSet = new Set(), cachedMbZoneSet = new Set();
   let cachedTotalZoneCount = 0, cachedCounts = { watchpost: 0, seat: 0, compound: 0, dp1: 0, dp2: 0, totalRss: 0, barrier: 0 };
+  let connectedFacilityIds = new Set(), connectedFacilitiesList = [], duplicateKindsList = [];
 
   function pushUndoSnapshot() {
     undoHistory.push(JSON.stringify(placedBuildings));
@@ -600,6 +634,47 @@
       if (Array.isArray(parsed)) { placedBuildings = parsed; return true; }
     } catch (_) {}
     return false;
+  }
+
+  function evaluateFacilityConnections() {
+    connectedFacilityIds.clear();
+    connectedFacilitiesList = [];
+    duplicateKindsList = [];
+    const kindCounter = {};
+
+    SHADOW_BUILDINGS.forEach(sb => {
+      const sqTiles = getFacilitySquareTiles(sb.x, sb.y, 10, 20);
+      let isConn = false;
+      for (let i = 0; i < sqTiles.length; i++) {
+        const k = key(sqTiles[i].x, sqTiles[i].y);
+        if (cachedWpZoneSet.has(k) || cachedMbZoneSet.has(k)) {
+          isConn = true;
+          break;
+        }
+      }
+      if (isConn) {
+        connectedFacilityIds.add(sb.id);
+        connectedFacilitiesList.push(sb);
+        kindCounter[sb.kind] = (kindCounter[sb.kind] || 0) + 1;
+      }
+    });
+
+    const KIND_LABELS = {
+      armory: { id: 'Gudang Senjata', en: 'Shadow Armory' },
+      outpost: { id: 'Pos Jaga', en: 'Shadow Outpost' },
+      workshop: { id: 'Bengkel', en: 'Shadow Workshop' },
+      field: { id: 'Lapangan', en: 'Shadow Field' },
+      hidden: { id: 'Bengkel Tersembunyi', en: 'Hidden Workshop' },
+      arena: { id: 'Arena Latihan', en: 'Shadow Range' },
+      depot: { id: 'Depot', en: 'Shadow Depot' },
+      market: { id: 'Pasar', en: 'Shadow Market' }
+    };
+
+    Object.keys(kindCounter).forEach(k => {
+      if (kindCounter[k] > 1) {
+        duplicateKindsList.push((KIND_LABELS[k] ? KIND_LABELS[k][curLang] : k) + ' (' + kindCounter[k] + 'x)');
+      }
+    });
   }
 
   function rebuildSpatialCache() {
@@ -646,18 +721,41 @@
       totalRss: counts.rss || 0,
       barrier: counts.barrier || 0
     };
+    evaluateFacilityConnections();
     saveToLocalStorage();
     updateStatsUI();
+    if (document.getElementById('nearestDrawer').classList.contains('open') || document.getElementById('floatingNearestMenu').classList.contains('open')) {
+      buildNearestLists();
+    }
   }
 
   function updateStatsUI() {
     const t = I18N[curLang];
+    let buffHtml = '';
+    if (connectedFacilitiesList.length === 0) {
+      buffHtml = '<div class="buff-summary-box"><span style="color:#94a3b8;">' + t.noBuffYet + '</span></div>';
+    } else {
+      const itemsHtml = connectedFacilitiesList.map(sb => {
+        const bObj = FACILITY_BUFFS[sb.lvl + '_' + sb.kind];
+        const bTxt = bObj ? (curLang === 'id' ? bObj.id : bObj.en) : '';
+        const sName = curLang === 'id' ? sb.labelId : sb.labelEn;
+        return '• <span style="color:#67e8f9;">' + sName + '</span>: <b style="color:#fde047;">' + bTxt + '</b>';
+      }).join('<br>');
+      buffHtml = '<div class="buff-summary-box"><b>' + t.buffHeader + ' (' + connectedFacilitiesList.length + '):</b><br>' + itemsHtml + '</div>';
+    }
+
+    let dupHtml = '';
+    if (duplicateKindsList.length > 0) {
+      dupHtml = '<div class="dup-warn">' + t.dupWarning + ' ' + duplicateKindsList.join(', ') + '</div>';
+    }
+
     document.getElementById('statsBox').innerHTML =
       '<b>' + t.totalObj + ':</b> ' + placedBuildings.length + ' &nbsp;|&nbsp; <b>' + t.area + ':</b> ' + cachedTotalZoneCount + ' tiles<br>' +
       '<span style="font-size:0.69rem">WP: ' + cachedCounts.watchpost + ' | MB: ' + cachedCounts.seat + ' | Compound: ' + cachedCounts.compound + '<br>' +
-      'DP 1: ' + cachedCounts.dp1 + ' | DP 2: ' + cachedCounts.dp2 + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>';
+      'DP 1: ' + cachedCounts.dp1 + ' | DP 2: ' + cachedCounts.dp2 + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>' +
+      dupHtml + buffHtml;
       }
-      const activePointers = new Map();
+        const activePointers = new Map();
   let isDragging = false, dragMoved = false, pointerDownPos = { x: 0, y: 0 }, lastPanPos = { x: 0, y: 0 }, pinchState = null;
 
   function toggleSidebar() {
@@ -668,7 +766,7 @@
   function toggleSuakaSide(force) {
     const d = document.getElementById('suakaDrawer'), b = document.getElementById('btnSuakaSide');
     const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
-    if (next) { toggleRebelSide(false); toggleShadowSide(false); }
+    if (next) { toggleRebelSide(false); toggleShadowSide(false); toggleNearestSide(false); }
     d.classList.toggle('open', next);
     b.classList.toggle('active-toggle', next);
     b.innerText = I18N[curLang].suaka + (next ? ' ▴' : ' ▾');
@@ -677,7 +775,7 @@
   function toggleRebelSide(force) {
     const d = document.getElementById('rebelDrawer'), b = document.getElementById('btnRebelSide');
     const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
-    if (next) { toggleSuakaSide(false); toggleShadowSide(false); }
+    if (next) { toggleSuakaSide(false); toggleShadowSide(false); toggleNearestSide(false); }
     d.classList.toggle('open', next);
     b.classList.toggle('active-rebel', next);
     b.innerText = I18N[curLang].rebel + (next ? ' ▴' : ' ▾');
@@ -686,16 +784,25 @@
   function toggleShadowSide(force) {
     const d = document.getElementById('shadowDrawer'), b = document.getElementById('btnShadowSide');
     const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
-    if (next) { toggleSuakaSide(false); toggleRebelSide(false); }
+    if (next) { toggleSuakaSide(false); toggleRebelSide(false); toggleNearestSide(false); }
     d.classList.toggle('open', next);
     b.classList.toggle('active-shadow', next);
     b.innerText = I18N[curLang].shadow + (next ? ' ▴' : ' ▾');
   }
 
+  function toggleNearestSide(force) {
+    const d = document.getElementById('nearestDrawer'), b = document.getElementById('btnNearestSide');
+    const next = typeof force === 'boolean' ? force : !d.classList.contains('open');
+    if (next) { toggleSuakaSide(false); toggleRebelSide(false); toggleShadowSide(false); buildNearestLists(); }
+    d.classList.toggle('open', next);
+    b.classList.toggle('active-nearest', next);
+    b.innerText = I18N[curLang].nearest + (next ? ' ▴' : ' ▾');
+  }
+
   function toggleFloatSuaka(force) {
     const m = document.getElementById('floatingSuakaMenu'), b = document.getElementById('btnFloatSuaka');
     const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
-    if (next) { toggleFloatRebel(false); toggleFloatShadow(false); }
+    if (next) { toggleFloatRebel(false); toggleFloatShadow(false); toggleFloatNearest(false); }
     m.classList.toggle('open', next);
     b.classList.toggle('active-float', next);
   }
@@ -703,7 +810,7 @@
   function toggleFloatRebel(force) {
     const m = document.getElementById('floatingRebelMenu'), b = document.getElementById('btnFloatRebel');
     const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
-    if (next) { toggleFloatSuaka(false); toggleFloatShadow(false); }
+    if (next) { toggleFloatSuaka(false); toggleFloatShadow(false); toggleFloatNearest(false); }
     m.classList.toggle('open', next);
     b.classList.toggle('active-float', next);
   }
@@ -711,9 +818,95 @@
   function toggleFloatShadow(force) {
     const m = document.getElementById('floatingShadowMenu'), b = document.getElementById('btnFloatShadow');
     const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
-    if (next) { toggleFloatSuaka(false); toggleFloatRebel(false); }
+    if (next) { toggleFloatSuaka(false); toggleFloatRebel(false); toggleFloatNearest(false); }
     m.classList.toggle('open', next);
     b.classList.toggle('active-float', next);
+  }
+
+  function toggleFloatNearest(force) {
+    const m = document.getElementById('floatingNearestMenu'), b = document.getElementById('btnFloatNearest');
+    const next = typeof force === 'boolean' ? force : !m.classList.contains('open');
+    if (next) { toggleFloatSuaka(false); toggleFloatRebel(false); toggleFloatShadow(false); buildNearestLists(); }
+    m.classList.toggle('open', next);
+    b.classList.toggle('active-float', next);
+  }
+
+  function buildNearestLists() {
+    const sideEl = document.getElementById('nearestDrawer');
+    const floatEl = document.getElementById('floatingNearestMenu');
+    if (!sideEl || !floatEl) return;
+    sideEl.innerHTML = '';
+    floatEl.innerHTML = '';
+
+    const anchors = placedBuildings.filter(b => b.type === 'watchpost' || b.type === 'seat' || b.type === 'dp1' || b.type === 'dp2' || b.type === 'compound');
+    const refPoints = anchors.length > 0 ? anchors : [pixelToTile(canvas.width / 2, canvas.height / 2)];
+    const ownedKinds = new Set(connectedFacilitiesList.map(f => f.kind));
+
+    const scored = SHADOW_BUILDINGS.map(sb => {
+      let minD = Infinity;
+      refPoints.forEach(pt => {
+        const d = Math.round(Math.hypot(sb.x - pt.x, sb.y - pt.y));
+        if (d < minD) minD = d;
+      });
+      const isConnected = connectedFacilityIds.has(sb.id);
+      const isKindOwned = ownedKinds.has(sb.kind);
+      return { sb, dist: minD, isConnected, isKindOwned };
+    });
+
+    // Prioritaskan jenis yang belum dikuasai, lalu urutkan dari jarak terdekat
+    scored.sort((a, b) => {
+      if (a.isKindOwned !== b.isKindOwned) return a.isKindOwned ? 1 : -1;
+      return a.dist - b.dist;
+    });
+
+    const topList = scored.slice(0, 12);
+    const t = I18N[curLang];
+
+    [sideEl, floatEl].forEach((targetBox, idxBox) => {
+      topList.forEach(item => {
+        const { sb, dist, isConnected, isKindOwned } = item;
+        const card = document.createElement('div');
+        card.className = 'nearest-card' + (isKindOwned ? ' owned' : '');
+
+        const fName = curLang === 'id' ? sb.labelId : sb.labelEn;
+        const bObj = FACILITY_BUFFS[sb.lvl + '_' + sb.kind];
+        const bTxt = bObj ? (curLang === 'id' ? bObj.id : bObj.en) : '';
+        const statusBadge = isConnected ? t.nearOwned : (isKindOwned ? '⚠️ 1/1' : t.nearDist + ' ' + dist + ' ' + t.nearUnit);
+
+        card.innerHTML =
+          '<div class="nearest-top"><span>' + fName + '</span><span style="color:#67e8f9;white-space:nowrap;">' + statusBadge + '</span></div>' +
+          '<div class="nearest-buff">✨ ' + bTxt + ' • (' + sb.x + ', ' + sb.y + ')</div>';
+
+        const actRow = document.createElement('div');
+        actRow.className = 'nearest-actions';
+
+        const btnGo = document.createElement('button');
+        btnGo.className = 'btn-near-go';
+        btnGo.innerText = t.nearGo;
+        btnGo.onclick = () => {
+          jumpToCoord(sb.x, sb.y);
+          if (idxBox === 0) { toggleNearestSide(false); if (window.innerWidth <= 768) sidebar.classList.add('collapsed'); }
+          else toggleFloatNearest(false);
+        };
+        actRow.appendChild(btnGo);
+
+        if (!isConnected) {
+          const btnWp = document.createElement('button');
+          btnWp.className = 'btn-near-wp';
+          btnWp.innerText = t.nearAuto;
+          btnWp.onclick = () => {
+            autoBuildWpPathTo(sb.x, sb.y);
+            jumpToCoord(sb.x, sb.y);
+            if (idxBox === 0) { toggleNearestSide(false); if (window.innerWidth <= 768) sidebar.classList.add('collapsed'); }
+            else toggleFloatNearest(false);
+          };
+          actRow.appendChild(btnWp);
+        }
+
+        card.appendChild(actRow);
+        targetBox.appendChild(card);
+      });
+    });
   }
 
   function buildLandmarkMenus() {
@@ -835,7 +1028,8 @@
           items.forEach((sb, idxItem) => {
             const btn = document.createElement('button');
             btn.className = 'shadow-sub-btn';
-            btn.innerText = '📍 #' + (idxItem + 1) + ' (' + sb.x + ',' + sb.y + ')';
+            const connMark = connectedFacilityIds.has(sb.id) ? '✅ ' : '📍 ';
+            btn.innerText = connMark + '#' + (idxItem + 1) + ' (' + sb.x + ',' + sb.y + ')';
             btn.onclick = () => {
               jumpToCoord(sb.x, sb.y);
               if (idxContainer === 0) {
@@ -980,6 +1174,8 @@
     document.getElementById('btnRebelSide').innerText = t.rebel + (rebelOpen ? ' ▴' : ' ▾');
     const shadowOpen = document.getElementById('shadowDrawer').classList.contains('open');
     document.getElementById('btnShadowSide').innerText = t.shadow + (shadowOpen ? ' ▴' : ' ▾');
+    const nearOpen = document.getElementById('nearestDrawer').classList.contains('open');
+    document.getElementById('btnNearestSide').innerText = t.nearest + (nearOpen ? ' ▴' : ' ▾');
     document.getElementById('btnFull').innerText = t.full;
     document.getElementById('sSide1').innerText = t.s1;
     document.getElementById('sSide2').innerText = t.s2;
@@ -1006,8 +1202,6 @@
       sawEl.innerText = t.donSaweria;
       sawEl.href = SAWERIA_FULL_URL;
     }
-    const qrFrame = document.getElementById('saweriaQrFrame');
-    if (qrFrame) qrFrame.src = SAWERIA_FULL_URL;
     const payEl = document.getElementById('btnPaypalLink');
     payEl.innerText = t.donPaypal;
     payEl.href = PROMO_CONFIG.paypalLink;
@@ -1017,6 +1211,7 @@
     document.getElementById('btnCloseDonate').innerText = t.donClose;
 
     buildLandmarkMenus();
+    buildNearestLists();
     buildToolUI();
     updateStatsUI();
     const centerTile = pixelToTile(canvas.width / 2, canvas.height / 2);
@@ -1144,7 +1339,6 @@
     return tiles;
   }
 
-  // Ukuran tetap persegi rata atas-bawah untuk Kill Zone Fasilitas (21x21)
   function getFacilitySquareTiles(cx, cy, halfHoriz, maxV) {
     const tiles = [], cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
     for (let dx = -scan; dx <= scan; dx++) {
@@ -1189,7 +1383,6 @@
   function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => SHADOW_FORBIDDEN_SET.has(key(x, y)) && Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 11); }
   function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
 
-  // Ukuran Watchpost tetap konstan 11x10 rata atas-bawah di semua kolom (tidak bergerigi & tidak berubah)
   function getZoneTiles(cx, cy, zoneType) {
     if (!zoneType) return [];
     const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 9 : 21;
@@ -1217,7 +1410,7 @@
     return false;
   }
   function getBuildingAt(x, y) { return occupiedMap.get(key(x, y)) || null; }
-  function addHexSubpath(px, py, r) {
+        function addHexSubpath(px, py, r) {
     for (let i = 0; i < 6; i++) {
       const vx = COS_A[i] * r;
       const vy = SIN_A[i] * r;
@@ -1453,44 +1646,45 @@
       }
     });
 
-    // Fasilitas (Lvl 1-4): Kill Zone persegi rata atas-bawah 21x21 + Inti fasilitas + Nama & Buff
     SHADOW_BUILDINGS.forEach(sb => {
       const cp = tileToPixel(sb.x, sb.y);
       if (cp.x < -hexSize * 16 || cp.x > canvas.width + hexSize * 16 || cp.y < -hexSize * 16 || cp.y > canvas.height + hexSize * 16) return;
       const coreR = getShadowCoreRadius(sb.lvl);
+      const isConn = connectedFacilityIds.has(sb.id);
       const coreColor = sb.lvl === 4 ? '#0891b2' : sb.lvl === 3 ? '#0d9488' : sb.lvl === 2 ? '#2563eb' : '#4f46e5';
       if (!isStrategicZoom) {
         const sqTiles = getFacilitySquareTiles(sb.x, sb.y, 10, 20);
         const sqSet = new Set(sqTiles.map(t => key(t.x, t.y)));
         ctx.beginPath();
         sqTiles.forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
-        ctx.fillStyle = 'rgba(225,29,72,0.18)'; ctx.fill();
-        drawZoneOutline(sqTiles, sqSet, 'rgba(244,63,94,0.85)');
+        ctx.fillStyle = isConn ? 'rgba(16,185,129,0.20)' : 'rgba(225,29,72,0.18)'; ctx.fill();
+        drawZoneOutline(sqTiles, sqSet, isConn ? '#10b981' : 'rgba(244,63,94,0.85)');
 
         ctx.beginPath();
-        getFootprintTiles(sb.x, sb.y, coreR).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, p.y, hexSize); });
-        ctx.fillStyle = coreColor; ctx.fill(); ctx.strokeStyle = '#cffafe'; ctx.lineWidth = 1.5; ctx.stroke();
+        getFootprintTiles(sb.x, sb.y, coreR).forEach(t => { const p = tileToPixel(t.x, t.y); addHexSubpath(p.x, t.y, hexSize); });
+        ctx.fillStyle = coreColor; ctx.fill(); ctx.strokeStyle = isConn ? '#fde047' : '#cffafe'; ctx.lineWidth = isConn ? 2.2 : 1.5; ctx.stroke();
 
-        const fLabel = curLang === 'id' ? sb.labelId : sb.labelEn;
+        const fLabel = (isConn ? '✅ ' : '') + (curLang === 'id' ? sb.labelId : sb.labelEn);
         const bObj = FACILITY_BUFFS[sb.lvl + '_' + sb.kind];
         const bTxt = bObj ? (curLang === 'id' ? bObj.id : bObj.en) : '';
-        drawLabelWithBackground(cp.x, cp.y - (hexSize >= 14 ? 8 : 0), fLabel, Math.max(10, hexSize * 0.54), '#ffffff', '#38bdf8');
+        drawLabelWithBackground(cp.x, cp.y - (hexSize >= 14 ? 8 : 0), fLabel, Math.max(10, hexSize * 0.54), '#ffffff', isConn ? '#10b981' : '#38bdf8');
         if (bTxt && hexSize >= 14) {
           drawLabelWithBackground(cp.x, cp.y + 11, '✨ ' + bTxt, Math.max(9, hexSize * 0.44), '#fde047', '#f59e0b');
         }
       } else {
         const dotR = sb.lvl === 4 ? 7.5 : sb.lvl === 3 ? 6.5 : sb.lvl === 2 ? 5.5 : 4.5;
-        ctx.fillStyle = coreColor; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+        ctx.fillStyle = coreColor; ctx.strokeStyle = isConn ? '#fde047' : '#ffffff'; ctx.lineWidth = isConn ? 2.2 : 1.2;
         ctx.beginPath(); ctx.arc(cp.x, cp.y, dotR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 6.5px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('L' + sb.lvl, cp.x, cp.y);
       }
     });
 
-    if (showZone) {
+    // Tampilan Wilayah WP & MB: Saat zoom out hanya render wilayah/garis jalurnya tanpa dot WP!
+    if (showZone || isStrategicZoom) {
       [
-        { list: cachedWpZoneList, set: cachedWpZoneSet, fill: TOOLS.watchpost.zoneColor, line: '#38bdf8' },
-        { list: cachedMbZoneList, set: cachedMbZoneSet, fill: TOOLS.seat.zoneColor, line: '#facc15' }
+        { list: cachedWpZoneList, set: cachedWpZoneSet, fill: isStrategicZoom ? 'rgba(56,189,248,0.75)' : TOOLS.watchpost.zoneColor, line: '#38bdf8' },
+        { list: cachedMbZoneList, set: cachedMbZoneSet, fill: isStrategicZoom ? 'rgba(250,204,21,0.75)' : TOOLS.seat.zoneColor, line: '#facc15' }
       ].forEach(z => {
         if (z.list.length > 0) {
           ctx.beginPath();
@@ -1498,7 +1692,7 @@
             const t = z.list[i];
             if (t.x >= minX && t.x <= maxX && t.y >= minY && t.y <= maxY) {
               const p = tileToPixel(t.x, t.y);
-              if (hexSize < 3.5) { const sz = Math.max(2.5, hexSize * 1.6); ctx.rect(p.x - sz / 2, p.y - sz / 2, sz, sz); }
+              if (hexSize < 3.5) { const sz = Math.max(2.0, hexSize * 1.55); ctx.rect(p.x - sz / 2, p.y - sz / 2, sz, sz); }
               else addHexSubpath(p.x, p.y, hexSize);
             }
           }
@@ -1568,6 +1762,8 @@
         const txt = hasCustom ? b.label : def.short;
         if (txt) drawCenterBuildingText(center.x, center.y, txt, def.sizeRadius, hasCustom);
       } else {
+        // Saat zoom out, WP tidak digambar dot-nya (hanya garis/wilayah biru WP di atas)
+        if (b.type === 'watchpost') continue;
         ctx.fillStyle = def.color; ctx.strokeStyle = def.strokeColor || '#ffffff'; ctx.lineWidth = 1.3;
         ctx.beginPath(); ctx.arc(center.x, center.y, b.type === 'barrier' ? 3 : 5.5, 0, Math.PI * 2); ctx.fill();
         if (b.type !== 'barrier') ctx.stroke();
@@ -1617,6 +1813,7 @@
     }
   }
 
+  // Auto Jalur WP Hemat: melompat sesuai radius zona WP (11x10) sampai menyentuh batas kotak fasilitas
   function autoBuildWpPathTo(targetX, targetY) {
     const anchors = placedBuildings.filter(b => b.type === 'watchpost' || b.type === 'seat' || b.type === 'dp1' || b.type === 'dp2');
     if (anchors.length === 0) {
@@ -1652,21 +1849,26 @@
     pushUndoSnapshot();
     let curX = startAnchor.x, curY = startAnchor.y;
     const added = [];
-    for (let step = 0; step < 80; step++) {
+    for (let step = 0; step < 90; step++) {
       const remX = destX - curX, remY = destY - curY;
+      // Berhenti otomatis jika zona WP terakhir sudah mencakup titik tujuan (radius X <= 5, radius Y <= 5)
       if (Math.abs(remX) <= 5 && Math.abs(remY) <= 5) {
-        if (!isBuildingBlocked([{ x: destX, y: destY }])) {
-          added.push({ id: Date.now() + Math.random() + step, type: 'watchpost', x: destX, y: destY, label: '' });
+        if (step === 0 && !isBuildingBlocked([{ x: destX, y: destY }])) {
+          const wpEnd = { id: Date.now() + Math.random(), type: 'watchpost', x: destX, y: destY, label: '' };
+          placedBuildings.push(wpEnd);
+          occupiedMap.set(key(destX, destY), wpEnd);
+          added.push(wpEnd);
         }
         break;
       }
+      // Lompatan hemat 10 petak horizontal & 9 petak vertikal (zona WP 11x10 tetap saling menyambung)
       const stepX = Math.max(-10, Math.min(10, remX));
       const stepY = Math.max(-9, Math.min(9, remY));
       let nextX = curX + stepX, nextY = curY + stepY;
 
       if (isBuildingBlocked([{ x: nextX, y: nextY }])) {
         let foundDetour = false;
-        for (let r = 1; r <= 10 && !foundDetour; r++) {
+        for (let r = 1; r <= 12 && !foundDetour; r++) {
           for (let ox = -r; ox <= r && !foundDetour; ox++) {
             for (let oy = -r; oy <= r && !foundDetour; oy++) {
               const cx = nextX + ox, cy = nextY + oy;
@@ -1730,7 +1932,8 @@
       const shName = curLang === 'id' ? sh.labelId : sh.labelEn;
       const bObj = FACILITY_BUFFS[sh.lvl + '_' + sh.kind];
       const bTxt = bObj ? ' • ✨ ' + (curLang === 'id' ? bObj.id : bObj.en) : '';
-      msg = SHADOW_CORE_SET.has(key(x, y)) ? '🛰 X: ' + x + ', Y: ' + y + ' (' + shName + bTxt + ')' : '🚫 X: ' + x + ', Y: ' + y + ' (' + t.forbidden + ' • ' + shName + bTxt + ')';
+      const connStatus = connectedFacilityIds.has(sh.id) ? ' [' + t.connActive + ']' : ' [' + t.connNone + ']';
+      msg = SHADOW_CORE_SET.has(key(x, y)) ? '🛰 X: ' + x + ', Y: ' + y + ' (' + shName + bTxt + ')' + connStatus : '🚫 X: ' + x + ', Y: ' + y + ' (' + shName + bTxt + ')' + connStatus;
     } else if (b) {
       const bTitle = (t.tools[b.type] && t.tools[b.type].dock) || b.type;
       msg = b.label ? '🏷️ X: ' + x + ', Y: ' + y + ' [' + bTitle + ': ' + b.label + ']' : '📌 X: ' + x + ', Y: ' + y + ' [' + bTitle + ']';
@@ -1765,6 +1968,7 @@
     toggleFloatSuaka(false);
     toggleFloatRebel(false);
     toggleFloatShadow(false);
+    toggleFloatNearest(false);
     clearTimeout(holdDragTimer);
     isAnimatingCamera = false; isInertiaRunning = false; panVelocityX = 0; panVelocityY = 0;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2115,3 +2319,4 @@
 </script>
 </body>
 </html>
+
