@@ -642,15 +642,28 @@
     duplicateKindsList = [];
     const kindCounter = {};
 
+    const evenDirs = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [0, 1]];
+    const oddDirs = [[1, 1], [1, 0], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+
     SHADOW_BUILDINGS.forEach(sb => {
       const sqTiles = getFacilitySquareTiles(sb.x, sb.y, 10, 20);
       let isConn = false;
       for (let i = 0; i < sqTiles.length; i++) {
-        const k = key(sqTiles[i].x, sqTiles[i].y);
+        const tx = sqTiles[i].x, ty = sqTiles[i].y;
+        const k = key(tx, ty);
         if (cachedWpZoneSet.has(k) || cachedMbZoneSet.has(k)) {
           isConn = true;
           break;
         }
+        const dirs = (Math.abs(tx) % 2 === 1) ? oddDirs : evenDirs;
+        for (let d = 0; d < 6; d++) {
+          const nk = key(tx + dirs[d][0], ty + dirs[d][1]);
+          if (cachedWpZoneSet.has(nk) || cachedMbZoneSet.has(nk)) {
+            isConn = true;
+            break;
+          }
+        }
+        if (isConn) break;
       }
       if (isConn) {
         connectedFacilityIds.add(sb.id);
@@ -754,7 +767,7 @@
       '<span style="font-size:0.69rem">WP: ' + cachedCounts.watchpost + ' | MB: ' + cachedCounts.seat + ' | Compound: ' + cachedCounts.compound + '<br>' +
       'DP 1: ' + cachedCounts.dp1 + ' | DP 2: ' + cachedCounts.dp2 + ' | RSS: ' + cachedCounts.totalRss + ' | ' + t.tools.barrier.dock + ': ' + cachedCounts.barrier + '</span>' +
       dupHtml + buffHtml;
-          }
+  }
       const activePointers = new Map();
   let isDragging = false, dragMoved = false, pointerDownPos = { x: 0, y: 0 }, lastPanPos = { x: 0, y: 0 }, pinchState = null;
 
@@ -1386,10 +1399,10 @@
   function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => SHADOW_FORBIDDEN_SET.has(key(x, y)) && Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 11); }
   function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
 
-  // Kalibrasi persis: Watchpost 11x10 penuh (maxV = 10) agar setiap sentuhan pojok/sisi langsung terdeteksi!
+  // Watchpost kembali pas 11x10 seperti di game (maxV = 9)
   function getZoneTiles(cx, cy, zoneType) {
     if (!zoneType) return [];
-    const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 10 : 21;
+    const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 9 : 21;
     const cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
     for (let dx = -scan; dx <= scan; dx++) {
       for (let dy = -scan; dy <= scan; dy++) {
