@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
@@ -55,6 +55,7 @@
     flex: 1; background: #0284c7; color: #fff; border: none; padding: 6px;
     border-radius: 5px; font-size: .77rem; font-weight: 600; cursor: pointer;
   }
+
   .landmark-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
   .landmark-btn {
     background: #0f172a; border: 1px solid #334155; color: #cbd5e1;
@@ -206,7 +207,7 @@
     background: rgba(15, 23, 42, .92); border: 1px solid var(--bd); color: #f8fafc;
     padding: 7px 10px; border-radius: 8px; font-size: .76rem; font-weight: 600; line-height: 1.3;
   }
-    .floating-controls { display: flex; flex-direction: column; gap: 5px; pointer-events: auto; position: relative; }
+  .floating-controls { display: flex; flex-direction: column; gap: 5px; pointer-events: auto; position: relative; }
   .float-btn {
     width: 36px; height: 36px; border-radius: 8px; background: rgba(15, 23, 42, .95);
     border: 1px solid var(--bd); color: #f8fafc; font-size: .95rem; font-weight: bold;
@@ -297,22 +298,32 @@
     border-top: 1px solid #38bdf8; color: #fef08a; font-size: .73rem; font-weight: 700;
     display: flex; align-items: center; overflow: hidden; z-index: 26; cursor: pointer;
   }
-  .promo-track { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marqueeScroll 25s linear infinite; }
+  .promo-track { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marqueeScroll 42s linear infinite; }
   .promo-ticker:hover .promo-track { animation-play-state: paused; }
   @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
-    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 12px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
     background: #1e293b; border: 1.5px solid #38bdf8; border-radius: 14px;
-    padding: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column;
-    gap: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85); text-align: center;
+    padding: 16px; width: 100%; max-width: 390px; max-height: 88dvh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 9px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85); text-align: center;
   }
   .modal-card h2 { font-size: 1rem; color: #38bdf8; }
   .modal-card p { font-size: .78rem; color: #cbd5e1; line-height: 1.4; }
+  .service-info-box {
+    background: #0f172a; border: 1px solid #f59e0b; border-radius: 10px;
+    padding: 10px 11px; text-align: left; display: flex; flex-direction: column; gap: 6px;
+  }
+  .service-info-title { font-size: .76rem; font-weight: 700; color: #fde047; line-height: 1.35; }
+  .service-rules-title { font-size: .73rem; font-weight: 700; color: #38bdf8; margin-top: 2px; }
+  .service-rules-list {
+    padding-left: 16px; font-size: .71rem; color: #e2e8f0; line-height: 1.42;
+    display: flex; flex-direction: column; gap: 4px;
+  }
   .modal-textarea {
     width: 100%; height: 110px; background: #0f172a; border: 1px solid #475569;
     border-radius: 8px; color: #f8fafc; padding: 8px; font-size: .72rem;
@@ -352,146 +363,158 @@
 </style>
 </head>
 <body>
-<div class="sidebar" id="sidebar">
-  <div class="sidebar-header">
-    <div class="brand-box">
-      <h1 id="txtTitle">🏰 Salvage Territory</h1>
-      <span class="brand-sub">by Yona S103</span>
-    </div>
-    <div class="header-actions">
-      <button class="lang-btn" id="btnLangSide" onclick="toggleLang()">🌐 EN</button>
-      <button class="close-sidebar-btn" id="btnClose" onclick="toggleSidebar()">✕ Tutup</button>
-    </div>
-  </div>
-
-  <div class="coord-jump">
-    <span style="font-size:.78rem;color:#94a3b8;">X:</span>
-    <input type="number" id="jumpX" min="1" max="2400" value="1200" />
-    <span style="font-size:.78rem;color:#94a3b8;">Y:</span>
-    <input type="number" id="jumpY" min="1" max="2400" value="1200" />
-    <button id="btnGo" onclick="jumpToInput()">Ke Lokasi</button>
-  </div>
-
-  <div class="landmark-grid">
-    <button class="landmark-btn" id="btnCastle" onclick="jumpToCoord(1200,1200)">🏰 Kastil</button>
-    <button class="landmark-btn" id="btnFull" onclick="fitWholeMap()">🌐 Full Map</button>
-    <button class="landmark-btn" id="btnSuakaSide" onclick="toggleSuakaSide()">😈 Suaka ▾</button>
-    <button class="landmark-btn" id="btnRebelSide" onclick="toggleRebelSide()">⚔ Pemberontak ▾</button>
-    <button class="landmark-btn" id="btnShadowSide" onclick="toggleShadowSide()">🛰 Fasilitas ▾</button>
-    <button class="landmark-btn" id="btnNearestSide" onclick="toggleNearestSide()">🎯 Terdekat ▾</button>
-  </div>
-
-  <div class="suaka-drawer" id="suakaDrawer">
-    <button class="suaka-sub-btn" id="sSide1" onclick="jumpToCoord(1196,1500);toggleSuakaSide(false)">⬆ Suaka 01</button>
-    <button class="suaka-sub-btn" id="sSide2" onclick="jumpToCoord(900,1196);toggleSuakaSide(false)">⬅ Suaka 02</button>
-    <button class="suaka-sub-btn" id="sSide3" onclick="jumpToCoord(1196,900);toggleSuakaSide(false)">⬇ Suaka 03</button>
-    <button class="suaka-sub-btn" id="sSide4" onclick="jumpToCoord(1500,1196);toggleSuakaSide(false)">➡ Suaka 04</button>
-  </div>
-  <div class="rebel-drawer" id="rebelDrawer"></div>
-  <div class="shadow-drawer" id="shadowDrawer"></div>
-  <div class="nearest-drawer" id="nearestDrawer"></div>
-
-  <div class="tool-group" id="toolList"></div>
-  <div class="stats" id="statsBox"></div>
-
-  <div class="controls">
-    <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
-      <input type="checkbox" id="toggleZone" checked /> <span id="lblZone">Tampilkan Zona Wilayah (WP & MB)</span>
-    </label>
-    <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
-      <input type="checkbox" id="toggleCoords" /> <span id="lblCoords">Tampilkan Angka Koordinat di Grid</span>
-    </label>
-    <div class="action-row">
-      <button class="btn-sec" id="btnPhoto" onclick="takeScreenshot()">📸 PNG</button>
-      <button class="btn-sec btn-share" id="btnShare" onclick="copyShareLink()">🔗 Salin Link</button>
-      <button class="btn-sec" id="btnSave" onclick="openJsonModal('export')">💾 Simpan</button>
-      <button class="btn-sec" id="btnLoad" onclick="openJsonModal('import')">📂 Muat</button>
-      <button class="btn-sec btn-danger" id="btnClear" onclick="clearMap()">🗑 Erase All</button>
-    </div>
-    <div class="credit-footer">Salvage Territory • by Yona S103</div>
-  </div>
-</div>
-
-<div class="canvas-container" id="canvasContainer">
-  <canvas id="hexCanvas"></canvas>
-  <div class="top-overlay">
-    <div class="top-left-group">
-      <div class="top-row-pills">
-        <button class="menu-toggle-btn" id="btnMenu" onclick="toggleSidebar()">☰ Menu</button>
-        <button class="lang-pill-btn" id="btnLangTop" onclick="toggleLang()">🌐 EN</button>
-        <button class="lock-pill-btn" id="btnLockTop" onclick="toggleLockMap()">🔓 Edit</button>
-        <div class="live-coord" id="liveCoord">📍 X: 1200, Y: 1200</div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-box">
+        <h1 id="txtTitle">🏰 Salvage Territory</h1>
+        <span class="brand-sub">by Yona S103</span>
+      </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="btnLangSide" onclick="toggleLang()">🌐 EN</button>
+        <button class="close-sidebar-btn" id="btnClose" onclick="toggleSidebar()">✕ Tutup</button>
       </div>
     </div>
-    <div class="floating-controls">
-      <button class="float-btn" onclick="smoothZoomAtCenter(1.45)">➕</button>
-      <button class="float-btn" onclick="smoothZoomAtCenter(0.68)">➖</button>
-      <button class="float-btn" onclick="fitWholeMap()">🌐</button>
-      <button class="float-btn" onclick="jumpToCoord(1200,1200)">🏰</button>
-      <button class="float-btn suaka-float-btn" id="btnFloatSuaka" onclick="toggleFloatSuaka()">😈</button>
-      <button class="float-btn rebel-float-btn" id="btnFloatRebel" onclick="toggleFloatRebel()">⚔</button>
-      <button class="float-btn shadow-float-btn" id="btnFloatShadow" onclick="toggleFloatShadow()">🛰</button>
-      <button class="float-btn nearest-float-btn" id="btnFloatNearest" onclick="toggleFloatNearest()">🎯</button>
-      <button class="float-btn ss-btn" onclick="takeScreenshot()">📸</button>
-      <div class="floating-suaka-menu" id="floatingSuakaMenu">
-        <button id="sFloat1" onclick="jumpToCoord(1196,1500);toggleFloatSuaka(false)">⬆ Suaka 01</button>
-        <button id="sFloat2" onclick="jumpToCoord(900,1196);toggleFloatSuaka(false)">⬅ Suaka 02</button>
-        <button id="sFloat3" onclick="jumpToCoord(1196,900);toggleFloatSuaka(false)">⬇ Suaka 03</button>
-        <button id="sFloat4" onclick="jumpToCoord(1500,1196);toggleFloatSuaka(false)">➡ Suaka 04</button>
+
+    <div class="coord-jump">
+      <span style="font-size:.78rem;color:#94a3b8;">X:</span>
+      <input type="number" id="jumpX" min="1" max="2400" value="1200" />
+      <span style="font-size:.78rem;color:#94a3b8;">Y:</span>
+      <input type="number" id="jumpY" min="1" max="2400" value="1200" />
+      <button id="btnGo" onclick="jumpToInput()">Ke Lokasi</button>
+    </div>
+
+    <div class="landmark-grid">
+      <button class="landmark-btn" id="btnCastle" onclick="jumpToCoord(1200,1200)">🏰 Kastil</button>
+      <button class="landmark-btn" id="btnFull" onclick="fitWholeMap()">🌐 Full Map</button>
+      <button class="landmark-btn" id="btnSuakaSide" onclick="toggleSuakaSide()">😈 Suaka ▾</button>
+      <button class="landmark-btn" id="btnRebelSide" onclick="toggleRebelSide()">⚔ Pemberontak ▾</button>
+      <button class="landmark-btn" id="btnShadowSide" onclick="toggleShadowSide()">🛰 Fasilitas ▾</button>
+      <button class="landmark-btn" id="btnNearestSide" onclick="toggleNearestSide()">🎯 Terdekat ▾</button>
+    </div>
+
+    <div class="suaka-drawer" id="suakaDrawer">
+      <button class="suaka-sub-btn" id="sSide1" onclick="jumpToCoord(1196,1500);toggleSuakaSide(false)">⬆ Suaka 01</button>
+      <button class="suaka-sub-btn" id="sSide2" onclick="jumpToCoord(900,1196);toggleSuakaSide(false)">⬅ Suaka 02</button>
+      <button class="suaka-sub-btn" id="sSide3" onclick="jumpToCoord(1196,900);toggleSuakaSide(false)">⬇ Suaka 03</button>
+      <button class="suaka-sub-btn" id="sSide4" onclick="jumpToCoord(1500,1196);toggleSuakaSide(false)">➡ Suaka 04</button>
+    </div>
+    <div class="rebel-drawer" id="rebelDrawer"></div>
+    <div class="shadow-drawer" id="shadowDrawer"></div>
+    <div class="nearest-drawer" id="nearestDrawer"></div>
+
+    <div class="tool-group" id="toolList"></div>
+    <div class="stats" id="statsBox"></div>
+
+    <div class="controls">
+      <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="toggleZone" checked /> <span id="lblZone">Tampilkan Zona Wilayah (WP & MB)</span>
+      </label>
+      <label style="font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="toggleCoords" /> <span id="lblCoords">Tampilkan Angka Koordinat di Grid</span>
+      </label>
+      <div class="action-row">
+        <button class="btn-sec" id="btnPhoto" onclick="takeScreenshot()">📸 PNG</button>
+        <button class="btn-sec btn-share" id="btnShare" onclick="copyShareLink()">🔗 Salin Link</button>
+        <button class="btn-sec" id="btnSave" onclick="openJsonModal('export')">💾 Simpan</button>
+        <button class="btn-sec" id="btnLoad" onclick="openJsonModal('import')">📂 Muat</button>
+        <button class="btn-sec btn-danger" id="btnClear" onclick="clearMap()">🗑 Erase All</button>
       </div>
-      <div class="floating-rebel-menu" id="floatingRebelMenu"></div>
-      <div class="floating-shadow-menu" id="floatingShadowMenu"></div>
-      <div class="floating-nearest-menu" id="floatingNearestMenu"></div>
+      <div class="credit-footer">Salvage Territory • by Yona S103</div>
     </div>
   </div>
 
-  <div class="building-pop-bar" id="buildingPopBar">
-    <button class="pop-btn-name" id="popNameBtn">🏷 Nama</button>
-    <button class="pop-btn-del" id="popDelBtn">🗑 Hapus</button>
-    <button class="pop-btn-close" onclick="closeBuildingPop()">✕</button>
-  </div>
-
-  <div class="quick-dock" id="quickDock"></div>
-  <div class="promo-ticker" onclick="openDonateModal()">
-    <div class="promo-track" id="promoTrack"></div>
-  </div>
-</div>
-
-<div class="toast-msg" id="toastMsg"></div>
-
-<div class="modal-backdrop" id="donateBackdrop" onclick="closeModal('donateBackdrop', event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <h2 id="donTitle">☕ Traktir Kopi • Yona S103</h2>
-    <p id="donDesc">Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.</p>
-    <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Dukung via Saweria / QRIS (ID)</a>
-    <a class="donate-link-btn btn-paypal" id="btnPaypalLink" href="https://paypal.me" target="_blank" rel="noopener">💳 Support via PayPal (Global / EN)</a>
-    <a class="donate-link-btn btn-tiktok" id="btnTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok @ttyona_s103</a>
-    <button class="btn-close-modal" id="btnCloseDonate" onclick="closeModal('donateBackdrop')">Tutup</button>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="jsonBackdrop" onclick="closeModal('jsonBackdrop', event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <h2 id="jsonModalTitle">💾 Simpan / Ekspor Layout</h2>
-    <p id="jsonModalDesc">File JSON otomatis terunduh. Anda juga bisa menyalin kode layout di bawah ini:</p>
-    <textarea class="modal-textarea" id="jsonModalText" placeholder="{ ... }"></textarea>
-    <div class="modal-btn-row" id="jsonExportActions">
-      <button class="btn-primary-act" id="btnCopyJson" onclick="copyJsonFromModal()">📋 Salin Kode</button>
-      <button class="btn-success-act" id="btnDownloadJson" onclick="triggerJsonDownload()">⬇ Unduh File</button>
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="hexCanvas"></canvas>
+    <div class="top-overlay">
+      <div class="top-left-group">
+        <div class="top-row-pills">
+          <button class="menu-toggle-btn" id="btnMenu" onclick="toggleSidebar()">☰ Menu</button>
+          <button class="lang-pill-btn" id="btnLangTop" onclick="toggleLang()">🌐 EN</button>
+          <button class="lock-pill-btn" id="btnLockTop" onclick="toggleLockMap()">🔓 Edit</button>
+          <div class="live-coord" id="liveCoord">📍 X: 1200, Y: 1200</div>
+        </div>
+      </div>
+      <div class="floating-controls">
+        <button class="float-btn" onclick="smoothZoomAtCenter(1.45)">➕</button>
+        <button class="float-btn" onclick="smoothZoomAtCenter(0.68)">➖</button>
+        <button class="float-btn" onclick="fitWholeMap()">🌐</button>
+        <button class="float-btn" onclick="jumpToCoord(1200,1200)">🏰</button>
+        <button class="float-btn suaka-float-btn" id="btnFloatSuaka" onclick="toggleFloatSuaka()">😈</button>
+        <button class="float-btn rebel-float-btn" id="btnFloatRebel" onclick="toggleFloatRebel()">⚔</button>
+        <button class="float-btn shadow-float-btn" id="btnFloatShadow" onclick="toggleFloatShadow()">🛰</button>
+        <button class="float-btn nearest-float-btn" id="btnFloatNearest" onclick="toggleFloatNearest()">🎯</button>
+        <button class="float-btn ss-btn" onclick="takeScreenshot()">📸</button>
+        <div class="floating-suaka-menu" id="floatingSuakaMenu">
+          <button id="sFloat1" onclick="jumpToCoord(1196,1500);toggleFloatSuaka(false)">⬆ Suaka 01</button>
+          <button id="sFloat2" onclick="jumpToCoord(900,1196);toggleFloatSuaka(false)">⬅ Suaka 02</button>
+          <button id="sFloat3" onclick="jumpToCoord(1196,900);toggleFloatSuaka(false)">⬇ Suaka 03</button>
+          <button id="sFloat4" onclick="jumpToCoord(1500,1196);toggleFloatSuaka(false)">➡ Suaka 04</button>
+        </div>
+        <div class="floating-rebel-menu" id="floatingRebelMenu"></div>
+        <div class="floating-shadow-menu" id="floatingShadowMenu"></div>
+        <div class="floating-nearest-menu" id="floatingNearestMenu"></div>
+      </div>
     </div>
-    <div class="modal-btn-row" id="jsonImportActions" style="display:none;">
-      <button class="btn-primary-act" id="btnPasteJson" onclick="pasteJsonToModal()">📋 Tempel</button>
-      <button class="btn-success-act" id="btnApplyJson" onclick="applyJsonFromModal()">✅ Muat Kode</button>
-      <button class="btn-primary-act" id="btnPickJsonFile" onclick="pickJsonFile()">📂 Pilih File</button>
+
+    <div class="building-pop-bar" id="buildingPopBar">
+      <button class="pop-btn-name" id="popNameBtn">🏷 Nama</button>
+      <button class="pop-btn-del" id="popDelBtn">🗑 Hapus</button>
+      <button class="pop-btn-close" onclick="closeBuildingPop()">✕</button>
     </div>
-    <button class="btn-close-modal" id="btnCloseJson" onclick="closeModal('jsonBackdrop')">Tutup</button>
+
+    <div class="quick-dock" id="quickDock"></div>
+    <div class="promo-ticker" onclick="openDonateModal()">
+      <div class="promo-track" id="promoTrack"></div>
+    </div>
   </div>
-</div>
-<script>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <div class="modal-backdrop" id="donateBackdrop" onclick="closeModal('donateBackdrop', event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 id="donTitle">☕ Traktir Kopi • Yona S103</h2>
+      <p id="donDesc">Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.</p>
+
+      <div class="service-info-box">
+        <div class="service-info-title" id="srvInfoTitle">🛠️ Info Layanan: Pre-Order Jasa Bangun Banner Territory dan Joki Event (hubungi CS TikTok @ttyona_s103 sebelum bayar).</div>
+        <div class="service-rules-title" id="srvRulesTitle">⚠️ Aturan Penting:</div>
+        <ol class="service-rules-list" id="srvRulesList">
+          <li>Wajib chat CS TikTok @ttyona_s103 dulu untuk konfirmasi slot, jadwal, dan harga.</li>
+          <li>Jasa bangun banner atau rute tanpa login akun klien (saya datang pakai akun sendiri masuk ke aliansi).</li>
+          <li>Khusus joki event yang butuh login, wajib pakai akun yang sudah terhubung ke email Google polos khusus game.</li>
+          <li>Saat transfer PayPal, kosongkan catatan atau tulis <b>Design Service</b> saja (dilarang tulis kata game, joki, atau topup), lalu kirim bukti transfer ke CS.</li>
+        </ol>
+      </div>
+
+      <a class="donate-link-btn btn-saweria" id="btnSaweriaLink" href="https://saweria.co" target="_blank" rel="noopener">🧡 Dukung via Saweria / QRIS (ID)</a>
+      <a class="donate-link-btn btn-paypal" id="btnPaypalLink" href="https://paypal.me" target="_blank" rel="noopener">💳 Support via PayPal (Global / EN)</a>
+      <a class="donate-link-btn btn-tiktok" id="btnTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok @ttyona_s103</a>
+      <button class="btn-close-modal" id="btnCloseDonate" onclick="closeModal('donateBackdrop')">Tutup</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="jsonBackdrop" onclick="closeModal('jsonBackdrop', event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 id="jsonModalTitle">💾 Simpan / Ekspor Layout</h2>
+      <p id="jsonModalDesc">File JSON otomatis terunduh. Anda juga bisa menyalin kode layout di bawah ini:</p>
+      <textarea class="modal-textarea" id="jsonModalText" placeholder="{ ... }"></textarea>
+      <div class="modal-btn-row" id="jsonExportActions">
+        <button class="btn-primary-act" id="btnCopyJson" onclick="copyJsonFromModal()">📋 Salin Kode</button>
+        <button class="btn-success-act" id="btnDownloadJson" onclick="triggerJsonDownload()">⬇ Unduh File</button>
+      </div>
+      <div class="modal-btn-row" id="jsonImportActions" style="display:none;">
+        <button class="btn-primary-act" id="btnPasteJson" onclick="pasteJsonToModal()">📋 Tempel</button>
+        <button class="btn-success-act" id="btnApplyJson" onclick="applyJsonFromModal()">✅ Muat Kode</button>
+        <button class="btn-primary-act" id="btnPickJsonFile" onclick="pickJsonFile()">📂 Pilih File</button>
+      </div>
+      <button class="btn-close-modal" id="btnCloseJson" onclick="closeModal('jsonBackdrop')">Tutup</button>
+    </div>
+  </div>
+  <script>
 const SAWERIA_FULL_URL = 'https://saweria.co' + '/widgets/qr?streamKey=bb89391204360d8d5a13884a43f33622';
 const PROMO_CONFIG = {
-  textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103)! Traktir kopi via Saweria / QRIS agar peta & fitur terus update • [Klik di Sini] ❤️ • Crafted on Xiaomi 11T Pro',
-  textEn: '☕ Support Salvage Territory (by Yona S103)! Buy me a coffee via Saweria / PayPal to keep the map & features updated • [Click Here] ❤️ • Crafted on Xiaomi 11T Pro',
+  textId: '☕ Dukung pengembangan Salvage Territory (by Yona S103) via Saweria / QRIS • 🛠️ Open Pre-Order Jasa Bangun Banner Territory & Joki Event (Chat CS TikTok @ttyona_s103 sebelum bayar) • [Klik di Sini] ❤️ • Crafted on Xiaomi 11T Pro',
+  textEn: '☕ Support Salvage Territory (by Yona S103) via Saweria / PayPal • 🛠️ Open Pre-Order Territory Banner Building & Event Pilot Service (DM TikTok CS @ttyona_s103 before paying) • [Click Here] ❤️ • Crafted on Xiaomi 11T Pro',
   saweriaLink: SAWERIA_FULL_URL,
   paypalLink: 'https://paypal.me',
   tiktokLink: 'https://tiktok.com'
@@ -639,7 +662,7 @@ const SHADOW_BUILDINGS = [
   { id: 'BT1-07', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1299, y: 701 },
   { id: 'BT1-08', lvl: 1, kind: 'hidden', labelId: 'BENGKEL TERSEMBUNYI LVL 1', labelEn: 'HIDDEN WORKSHOP LVL 1', x: 1106, y: 1704 }
 ];
-  let curLang = 'id';
+    let curLang = 'id';
 const I18N = {
   id: {
     title: '🏰 Salvage Territory', close: '✕ Tutup', go: 'Ke Lokasi', castle: '🏰 Kastil',
@@ -649,7 +672,7 @@ const I18N = {
     save: '💾 Simpan', load: '📂 Muat', share: '🔗 Salin Link',
     lockOff: '🔓 Edit', lockOn: '🔒 Terkunci', lockAlert: 'Mode Terkunci aktif! Buka gembok di atas untuk mengedit peta.',
     toastLinkCopied: '✅ Link layout berhasil disalin ke clipboard!',
-    toastJsonCopied: '✅ Kode JSON berhasil disalin!',
+    toastJsonCopied: '📋 Kode JSON berhasil disalin!',
     toastJsonPasted: '📋 Kode JSON ditempel!',
     toastUrlLoaded: '✅ Layout berhasil dimuat dari link!',
     castleTxt: 'KASTIL', centerCastle: 'Pusat Kastil', complex: 'Kompleks Pusat',
@@ -669,6 +692,12 @@ const I18N = {
     alertInvalid: 'Format kode/file tidak valid!',
     donTitle: '☕ Traktir Kopi • Yona S103',
     donDesc: 'Terima kasih sudah memakai Salvage Territory! Dukunganmu bikin semangat terus update data & fitur peta.',
+    srvInfoTitle: '🛠️ Info Layanan: Pre-Order Jasa Bangun Banner Territory dan Joki Event (hubungi CS TikTok @ttyona_s103 sebelum bayar).',
+    srvRulesTitle: '⚠️ Aturan Penting:',
+    srvRulesHtml: '<li>Wajib chat CS TikTok @ttyona_s103 dulu untuk konfirmasi slot, jadwal, dan harga.</li>' +
+                  '<li>Jasa bangun banner atau rute tanpa login akun klien (saya datang pakai akun sendiri masuk ke aliansi).</li>' +
+                  '<li>Khusus joki event yang butuh login, wajib pakai akun yang sudah terhubung ke email Google polos khusus game.</li>' +
+                  '<li>Saat transfer PayPal, kosongkan catatan atau tulis <b>Design Service</b> saja (dilarang tulis kata game, joki, atau topup), lalu kirim bukti transfer ke CS.</li>',
     donSaweria: '🧡 Dukung via Saweria / QRIS (ID)',
     donPaypal: '💳 Support via PayPal (Global / EN)',
     donTiktok: '🎵 TikTok @ttyona_s103',
@@ -703,7 +732,7 @@ const I18N = {
     save: '💾 Save', load: '📂 Load', share: '🔗 Copy Link',
     lockOff: '🔓 Edit', lockOn: '🔒 Locked', lockAlert: 'Map Lock is active! Tap the lock icon at top to edit.',
     toastLinkCopied: '✅ Shareable layout link copied to clipboard!',
-    toastJsonCopied: '✅ JSON code copied!',
+    toastJsonCopied: '📋 JSON code copied!',
     toastJsonPasted: '📋 JSON code pasted!',
     toastUrlLoaded: '✅ Layout loaded from shared link!',
     castleTxt: 'CASTLE', centerCastle: 'Center Castle', complex: 'Central Complex',
@@ -723,6 +752,12 @@ const I18N = {
     alertInvalid: 'Invalid code/file format!',
     donTitle: '☕ Buy Me a Coffee • Yona S103',
     donDesc: 'Thank you for using Salvage Territory! Your support keeps map data & new features coming.',
+    srvInfoTitle: '🛠️ Service Info: Pre-Order Territory Banner Building & Event Pilot Service (contact TikTok CS @ttyona_s103 before paying).',
+    srvRulesTitle: '⚠️ Important Rules:',
+    srvRulesHtml: '<li>You must DM TikTok CS @ttyona_s103 first to confirm slot availability, schedule, and pricing.</li>' +
+                  '<li>Banner or route building service requires no client account login (I will join your alliance using my own account).</li>' +
+                  '<li>For event pilot services requiring login, you must use an account linked to a clean Google email dedicated to the game.</li>' +
+                  '<li>When transferring via PayPal, leave the note blank or write <b>Design Service</b> only (do not mention game, pilot/joki, or topup), then send payment proof to CS.</li>',
     donSaweria: '🧡 Support via Saweria / QRIS (ID)',
     donPaypal: '💳 Support via PayPal (Global / EN)',
     donTiktok: '🎵 TikTok @ttyona_s103',
@@ -765,8 +800,7 @@ const TOOLS = {
   rss: { id: 'rss', color: '#a855f7', strokeColor: '#f3e8ff', strokeWidth: 1.8, sizeRadius: 1, zoneType: null, short: 'RSS', dockIcon: '🟣' },
   barrier: { id: 'barrier', color: '#64748b', strokeColor: '#cbd5e1', sizeRadius: 0, zoneType: null, short: '', dockIcon: '🧱' }
 };
-
-let isMapLocked = false;
+    let isMapLocked = false;
 let shadowFilterState = { cat: 'all', unconnOnly: false };
 let nearestFilterState = { cat: 'all', unconnOnly: false };
 let toastTimer = null;
@@ -860,7 +894,8 @@ function loadFromUrlHash() {
   } catch (_) {}
   return false;
 }
-  (function initDismissibleTicker() {
+
+(function initDismissibleTicker() {
   PROMO_CONFIG.saweriaLink = SAWERIA_FULL_URL;
   PROMO_CONFIG.tiktokLink = 'https://tiktok.com';
   const ticker = document.querySelector('.promo-ticker');
@@ -1155,11 +1190,11 @@ function toggleFloatNearest(force) {
   m.classList.toggle('open', next);
   b.classList.toggle('active-float', next);
 }
-
-function createFilterBar(stateObj, onUpdate) {
+    function createFilterBar(stateObj, onUpdate) {
   const t = I18N[curLang];
   const bar = document.createElement('div');
   bar.className = 'filter-bar';
+
   const cats = [
     { id: 'all', label: t.fAll },
     { id: 'combat', label: t.fCombat },
@@ -1177,6 +1212,7 @@ function createFilterBar(stateObj, onUpdate) {
     };
     bar.appendChild(chip);
   });
+
   const unconnBtn = document.createElement('button');
   unconnBtn.className = 'filter-chip unconn' + (stateObj.unconnOnly ? ' active' : '');
   unconnBtn.innerText = t.fUnconn;
@@ -1317,7 +1353,7 @@ function renderShadowMenus() {
 
   const GROUPS = [
     {
-      lvl: 4, titleId: '🔷 LEVEL 4 (6 Titik)', titleEn: '🔷 LEVEL 4 (6 Sites)',
+      lvl: 4, titleId: '🔹 LEVEL 4 (6 Titik)', titleEn: '🔹 LEVEL 4 (6 Sites)',
       kinds: [
         { kind: 'armory', nameId: 'Gudang Senjata Lvl. 4', nameEn: 'Shadow Armory Lvl. 4' },
         { kind: 'outpost', nameId: 'Pos Jaga Bayangan Lvl. 4', nameEn: 'Shadow Outpost Lvl. 4' }
@@ -1448,8 +1484,9 @@ function renderAllDynamicMenus() {
   renderRebelMenus();
   renderShadowMenus();
   renderNearestMenus();
-    }
-  function closeBuildingPop() {
+}
+
+function closeBuildingPop() {
   selectedBuildingPop = null;
   const bar = document.getElementById('buildingPopBar');
   if (bar) bar.classList.remove('open');
@@ -1553,7 +1590,7 @@ function buildToolUI() {
 
   const clearBtn = document.createElement('button');
   clearBtn.className = 'dock-btn dock-clear';
-  clearBtn.innerHTML = '<span class="dock-icon">🗑</span><span>Erase All</span>';
+  clearBtn.innerHTML = '<span class="dock-icon">🗑️</span><span>Erase All</span>';
   clearBtn.onclick = clearMap;
   quickDock.appendChild(clearBtn);
 }
@@ -1596,6 +1633,10 @@ function applyLanguage() {
   document.getElementById('promoTrack').innerText = curLang === 'id' ? PROMO_CONFIG.textId : PROMO_CONFIG.textEn;
   document.getElementById('donTitle').innerText = t.donTitle;
   document.getElementById('donDesc').innerText = t.donDesc;
+  document.getElementById('srvInfoTitle').innerText = t.srvInfoTitle;
+  document.getElementById('srvRulesTitle').innerText = t.srvRulesTitle;
+  document.getElementById('srvRulesList').innerHTML = t.srvRulesHtml;
+
   const sawEl = document.getElementById('btnSaweriaLink');
   if (sawEl) {
     sawEl.innerText = t.donSaweria;
@@ -1795,8 +1836,7 @@ function getSanctuaryAt(x, y) { return SANCTUARIES.find(s => getFootprintTiles(s
 function getRebelCityAt(x, y) { return REBEL_CITIES.find(rc => getFootprintTiles(rc.x, rc.y, 6).some(t => t.x === x && t.y === y)); }
 function getShadowAt(x, y) { return SHADOW_BUILDINGS.find(sb => SHADOW_FORBIDDEN_SET.has(key(x, y)) && Math.abs(x - sb.x) <= 10 && Math.abs(y - sb.y) <= 11); }
 function getTurretAt(x, y) { return GUARD_TOWERS.find(tw => getFootprintTiles(tw.x, tw.y, 1).some(t => t.x === x && t.y === y)); }
-
-function getZoneTiles(cx, cy, zoneType) {
+    function getZoneTiles(cx, cy, zoneType) {
   if (!zoneType) return [];
   const tiles = [], halfHoriz = zoneType === 'watchpost' ? 5 : 10, maxV = zoneType === 'watchpost' ? 9 : 21;
   const cu = rawUnitWorld(cx, cy), scan = halfHoriz + Math.ceil(maxV / 2) + 2;
@@ -2228,8 +2268,9 @@ function draw() {
       ctx.strokeStyle = blocked ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
     }
   }
-                          }
-  function autoBuildWpPathTo(targetX, targetY) {
+}
+
+function autoBuildWpPathTo(targetX, targetY) {
   if (isMapLocked) { alert(I18N[curLang].lockAlert); return; }
   const anchors = placedBuildings.filter(b => b.type === 'watchpost' || b.type === 'seat' || b.type === 'dp1' || b.type === 'dp2');
   if (anchors.length === 0) {
@@ -2315,9 +2356,8 @@ function draw() {
   }
   rebuildSpatialCache();
   requestDraw();
-}
-
-function resizeCanvas() {
+  }
+    function resizeCanvas() {
   canvas.width = container.clientWidth; canvas.height = container.clientHeight;
   if (offsetX === 0 && offsetY === 0) jumpToCoord(1200, 1200);
   else if (hexSize < getDynamicMinHexSize()) fitWholeMap();
@@ -2340,7 +2380,7 @@ function updateLiveBadge(x, y) {
   const t = I18N[curLang], tower = getTurretAt(x, y), sanc = getSanctuaryAt(x, y), rebel = getRebelCityAt(x, y), sh = getShadowAt(x, y), b = getBuildingAt(x, y);
   let msg = '📍 X: ' + x + ', Y: ' + y + ' (' + t.residential + ')';
   if (x === CASTLE_CENTER.x && y === CASTLE_CENTER.y) msg = '🏰 X: ' + x + ', Y: ' + y + ' (' + t.centerCastle + ')';
-  else if (tower) msg = '🗼 X: ' + x + ', Y: ' + y + ' (' + (curLang === 'id' ? tower.id : tower.en) + ' - 7 Tiles)';
+  else if (tower) msg = '🗼 X: ' + x + ', Y: ' + y + ' (' + (curLang === 'id' ? tower.id : tower.en) + ' • 7 Tiles)';
   else if (isInsideCentralComplex(x, y)) msg = '🚫 X: ' + x + ', Y: ' + y + ' (' + t.complex + ')';
   else if (sanc) {
     const sName = curLang === 'id' ? sanc.labelId : sanc.labelEn;
@@ -2351,7 +2391,7 @@ function updateLiveBadge(x, y) {
   } else if (sh) {
     const shName = curLang === 'id' ? sh.labelId : sh.labelEn;
     const bObj = FACILITY_BUFFS[sh.lvl + '_' + sh.kind];
-    const bTxt = bObj ? ' • ✨ ' + (curLang === 'id' ? bObj.id : bObj.en) : '';
+    const bTxt = bObj ? ' • ' + (curLang === 'id' ? bObj.id : bObj.en) : '';
     const connStatus = connectedFacilityIds.has(sh.id) ? ' [' + t.connActive + ']' : ' [' + t.connNone + ']';
     msg = SHADOW_CORE_SET.has(key(x, y)) ? '🛰 X: ' + x + ', Y: ' + y + ' (' + shName + bTxt + ')' + connStatus : '🚫 X: ' + x + ', Y: ' + y + ' (' + shName + bTxt + ')' + connStatus;
   } else if (b) {
@@ -2687,7 +2727,7 @@ function takeScreenshot() {
   curY += 17;
   octx.fillStyle = '#e2e8f0';
   octx.font = '600 11px sans-serif';
-  octx.fillText(`📍 Center: (${ct.x}, ${ct.y})  •  WP: ${cachedCounts.watchpost} | MB: ${cachedCounts.seat} | Area: ${cachedTotalZoneCount}`, cardX + pad, curY);
+  octx.fillText(`📍 Center: (${ct.x}, ${ct.y}) • WP: ${cachedCounts.watchpost} | MB: ${cachedCounts.seat} | Area: ${cachedTotalZoneCount}`, cardX + pad, curY);
 
   curY += 14;
   octx.strokeStyle = '#334155';
@@ -2719,6 +2759,7 @@ function takeScreenshot() {
       octx.fillText(rowTxt.slice(0, 52), cardX + pad, curY);
       curY += lineH;
     }
+
     if (hasMore) {
       octx.fillStyle = '#94a3b8';
       octx.font = 'italic 10px sans-serif';
